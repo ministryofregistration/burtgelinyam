@@ -1,0 +1,3634 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ТИАНШИ ЭЗЭНТ ГҮРЭН — БҮРТГЭЛИЙН ЯАМ | 天时帝国 · 户籍部</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Serif+Mongolian&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Mongolian&family=Inter:wght@400;500;600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --imperial-pink: #F5A6C4;
+      --rose-pink: #E98EAD;
+      --light-turquoise: #A9E2DC;
+      --deep-turquoise: #398F9C;
+      --mist-blue: #B9DDE8;
+      --ivory-white: #FFF9F4;
+      --dark-jade: #285E59;
+      --ink-dark: #1E3836;
+      --ink-muted: #4A6A67;
+      --gold-accent: #C89B54;
+      --card-bg: rgba(255, 249, 244, 0.88);
+      --glass-border: rgba(57, 143, 156, 0.28);
+      --shadow-soft: 0 12px 32px rgba(40, 94, 89, 0.12);
+      --shadow-deep: 0 20px 48px rgba(30, 56, 54, 0.18);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 8px;
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Philosopher', 'Inter', sans-serif;
+      background: linear-gradient(145deg, #FFF9F4 0%, #E8F5F4 38%, #FCE8F0 72%, #DDF0F5 100%);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    /* Song Dynasty Silk Scroll & Cloud Ambient Backdrop */
+    .imperial-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cloud-drift {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(45px);
+      opacity: 0.45;
+      animation: driftCloud 28s infinite alternate ease-in-out;
+    }
+
+    .cloud-1 {
+      width: 440px;
+      height: 180px;
+      top: 6%;
+      left: -8%;
+      background: radial-gradient(circle, var(--imperial-pink), transparent 72%);
+    }
+
+    .cloud-2 {
+      width: 520px;
+      height: 220px;
+      top: 28%;
+      right: -10%;
+      background: radial-gradient(circle, var(--light-turquoise), transparent 72%);
+      animation-duration: 36s;
+    }
+
+    .cloud-3 {
+      width: 480px;
+      height: 200px;
+      bottom: 8%;
+      left: 18%;
+      background: radial-gradient(circle, var(--mist-blue), transparent 72%);
+      animation-duration: 32s;
+    }
+
+    @keyframes driftCloud {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(38px, -18px, 0) scale(1.05); }
+      100% { transform: translate3d(-25px, 16px, 0) scale(0.98); }
+    }
+
+    .petal-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -24px;
+      width: 12px;
+      height: 8px;
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, var(--imperial-pink), var(--rose-pink));
+      opacity: 0.55;
+      animation: fallPetal linear infinite;
+    }
+
+    @keyframes fallPetal {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.55; }
+      100% { transform: translate3d(75px, 105vh, 0) rotate(360deg); opacity: 0; }
+    }
+
+    /* Top Navigation Bar */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 249, 244, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid rgba(57, 143, 156, 0.25);
+      box-shadow: 0 6px 24px rgba(40, 94, 89, 0.08);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--dark-jade);
+      flex-shrink: 0;
+    }
+
+    .brand-seal {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--deep-turquoise), var(--dark-jade));
+      border: 2px solid var(--imperial-pink);
+      display: grid;
+      place-items: center;
+      color: var(--ivory-white);
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 4px 14px rgba(40, 94, 89, 0.22);
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-cn-mn {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--deep-turquoise);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-ministry {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark-jade);
+      letter-spacing: 0.6px;
+    }
+
+    .nav-scroll-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 4px 2px;
+      flex: 1;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      background: rgba(169, 226, 220, 0.35);
+      border-color: rgba(57, 143, 156, 0.35);
+      color: var(--dark-jade);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--deep-turquoise), var(--dark-jade));
+      color: var(--ivory-white);
+      box-shadow: 0 4px 12px rgba(40, 94, 89, 0.25);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(169, 226, 220, 0.4);
+      border: 1px solid var(--deep-turquoise);
+      color: var(--dark-jade);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1ea866;
+      box-shadow: 0 0 8px #1ea866;
+    }
+
+    .sync-dot.offline {
+      background: #d97706;
+      box-shadow: none;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: linear-gradient(135deg, var(--imperial-pink), var(--rose-pink));
+      color: var(--ink-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Main Container & Page Transitions */
+    .main-shell {
+      position: relative;
+      z-index: 5;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.36s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Imperial Cards & Ornate Borders */
+    .imperial-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(57, 143, 156, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .imperial-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--imperial-pink), var(--light-turquoise), var(--deep-turquoise), var(--rose-pink));
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px dashed rgba(57, 143, 156, 0.35);
+    }
+
+    .section-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      color: var(--dark-jade);
+      letter-spacing: 0.5px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Hero Section */
+    .hero-banner {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      padding: 44px 36px;
+      margin-bottom: 28px;
+      border: 2px solid rgba(245, 166, 196, 0.65);
+      box-shadow: var(--shadow-deep);
+      background:
+        linear-gradient(120deg, rgba(24, 58, 56, 0.82) 0%, rgba(57, 143, 156, 0.58) 52%, rgba(233, 142, 173, 0.48) 100%),
+        url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      color: var(--ivory-white);
+    }
+
+    .hero-content {
+      max-width: 780px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 249, 244, 0.18);
+      border: 1px solid rgba(245, 166, 196, 0.7);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFE4EE;
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-h1 {
+      font-size: clamp(30px, 4.5vw, 48px);
+      font-weight: 700;
+      line-height: 1.2;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .hero-motto {
+      font-size: clamp(16px, 2vw, 21px);
+      font-style: italic;
+      color: #D7F5F2;
+      margin-bottom: 24px;
+      border-left: 3px solid var(--imperial-pink);
+      padding-left: 14px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--imperial-pink), var(--rose-pink));
+      color: var(--ink-dark);
+      box-shadow: 0 6px 18px rgba(233, 142, 173, 0.38);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(233, 142, 173, 0.5);
+    }
+
+    .btn-turquoise {
+      background: linear-gradient(135deg, var(--deep-turquoise), var(--dark-jade));
+      color: var(--ivory-white);
+      box-shadow: 0 6px 18px rgba(40, 94, 89, 0.3);
+    }
+
+    .btn-turquoise:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      background: rgba(255, 249, 244, 0.85);
+      color: var(--dark-jade);
+      border: 1.5px solid var(--deep-turquoise);
+    }
+
+    .btn-outline:hover {
+      background: var(--light-turquoise);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #e05a6d, #b83246);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: 9px;
+    }
+
+    /* Grids & Stat Tiles */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+
+    .stat-tile {
+      background: linear-gradient(160deg, rgba(255, 249, 244, 0.96), rgba(185, 221, 232, 0.35));
+      border: 1.5px solid rgba(57, 143, 156, 0.28);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: var(--transition);
+    }
+
+    .stat-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--rose-pink);
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--dark-jade);
+    }
+
+    .stat-meta {
+      font-size: 12px;
+      color: var(--deep-turquoise);
+      margin-top: 4px;
+    }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dark-jade);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(57, 143, 156, 0.35);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--rose-pink);
+      box-shadow: 0 0 0 3px rgba(245, 166, 196, 0.3);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(57, 143, 156, 0.25);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th {
+      background: linear-gradient(135deg, var(--dark-jade), var(--deep-turquoise));
+      color: var(--ivory-white);
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(57, 143, 156, 0.14);
+      vertical-align: middle;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(169, 226, 220, 0.12);
+    }
+
+    /* Badges & Scrolls */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(245, 166, 196, 0.35);
+      color: var(--ink-dark);
+      border: 1px solid rgba(233, 142, 173, 0.55);
+    }
+
+    .badge-jade {
+      background: rgba(169, 226, 220, 0.45);
+      color: var(--dark-jade);
+      border-color: rgba(57, 143, 156, 0.45);
+    }
+
+    .edict-scroll {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FDF2E6 100%);
+      border: 2px solid #D4A359;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: inset 0 0 28px rgba(200, 155, 84, 0.14), var(--shadow-soft);
+      position: relative;
+    }
+
+    .edict-scroll::before, .edict-scroll::after {
+      content: "❖";
+      position: absolute;
+      top: 12px;
+      color: #B8863B;
+      font-size: 18px;
+    }
+    .edict-scroll::before { left: 16px; }
+    .edict-scroll::after { right: 16px; }
+
+    /* Season Banner */
+    .season-card {
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      color: var(--ink-dark);
+      border: 2px solid rgba(57, 143, 156, 0.3);
+      background: linear-gradient(135deg, rgba(185, 221, 232, 0.72), rgba(245, 166, 196, 0.35));
+    }
+
+    /* Toast & Modal */
+    .toast-stack {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 390px;
+    }
+
+    .toast {
+      background: rgba(30, 56, 54, 0.96);
+      color: var(--ivory-white);
+      padding: 13px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--imperial-pink);
+      box-shadow: var(--shadow-deep);
+      font-size: 13.5px;
+      animation: pageFadeIn 0.25s ease;
+    }
+
+    .toast.success { border-left-color: #34d399; }
+    .toast.error { border-left-color: #f87171; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 34, 33, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--ivory-white);
+      border: 2px solid var(--deep-turquoise);
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(57, 143, 156, 0.35);
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--dark-jade);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--imperial-pink), var(--rose-pink));
+      color: var(--ink-dark);
+      border-color: var(--rose-pink);
+    }
+
+    .sub-panel {
+      display: none;
+    }
+
+    .sub-panel.active {
+      display: block;
+    }
+
+    .clan-logo-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--imperial-pink);
+      background: var(--mist-blue);
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--ink-muted);
+      font-size: 13px;
+      border-top: 1px solid rgba(57, 143, 156, 0.22);
+      margin-top: 40px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1100px) {
+      .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 860px) {
+      .nav-scroll-wrap {
+        display: none;
+        position: fixed;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: rgba(255, 249, 244, 0.98);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        border-bottom: 2px solid var(--deep-turquoise);
+        box-shadow: var(--shadow-deep);
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+      .nav-scroll-wrap.open {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .grid-3, .grid-2, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-5, .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-banner {
+        padding: 30px 20px;
+        min-height: 380px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .grid-5, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .sync-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="imperial-backdrop">
+    <div class="cloud-drift cloud-1"></div>
+    <div class="cloud-drift cloud-2"></div>
+    <div class="cloud-drift cloud-3"></div>
+  </div>
+  <div class="petal-container" id="petalContainer"></div>
+
+  <!-- HEADER & SINGLE-PAGE NAVIGATION -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-lockup" onclick="navigateTo('home')">
+        <div class="brand-seal">天时</div>
+        <div class="brand-titles">
+          <div class="brand-cn-mn">
+            <span>天时帝国 | ТИАНШИ ЭЗЭНТ ГҮРЭН</span>
+          </div>
+          <div class="brand-ministry">БҮРТГЭЛИЙН ЯАМ · 户籍部</div>
+        </div>
+      </div>
+
+      <nav class="nav-scroll-wrap" id="mainNav" aria-label="Үндсэн цэс">
+        <button class="nav-btn active" data-page="home" onclick="navigateTo('home')">Нүүр хуудас</button>
+        <button class="nav-btn" data-page="ministry" onclick="navigateTo('ministry')">Яамны тухай</button>
+        <button class="nav-btn" data-page="census" onclick="navigateTo('census')">Эзэнт гүрний тооллого</button>
+        <button class="nav-btn" data-page="monthly-report" onclick="navigateTo('monthly-report')">Сарын тооллогын тайлан</button>
+        <button class="nav-btn" data-page="clans" onclick="navigateTo('clans')">Овгийн бүртгэл</button>
+        <button class="nav-btn" data-page="clan-profile" onclick="navigateTo('clan-profile')">Овгийн профайл</button>
+        <button class="nav-btn" data-page="leader-dashboard" onclick="navigateTo('leader-dashboard')">Овгийн тэргүүний самбар</button>
+        <button class="nav-btn" data-page="citizens" onclick="navigateTo('citizens')">Иргэний бүртгэл</button>
+        <button class="nav-btn" data-page="children" onclick="navigateTo('children')">Хүүхдийн бүртгэл</button>
+        <button class="nav-btn" data-page="agencies" onclick="navigateTo('agencies')">Төрийн байгууллагууд</button>
+        <button class="nav-btn" data-page="salaries" onclick="navigateTo('salaries')">Албан тушаал ба цалин</button>
+        <button class="nav-btn" data-page="calendar" onclick="navigateTo('calendar')">Улирлын хуанли</button>
+        <button class="nav-btn" data-page="edicts" onclick="navigateTo('edicts')">Эзэн хааны зарлиг</button>
+        <button class="nav-btn" data-page="announcements" onclick="navigateTo('announcements')">Төрийн мэдэгдэл</button>
+        <button class="nav-btn" data-page="blog" onclick="navigateTo('blog')">Эзэнт гүрний блог</button>
+        <button class="nav-btn" data-page="archive" onclick="navigateTo('archive')">Түүхэн архив</button>
+        <button class="nav-btn" data-page="admin-login" onclick="navigateTo('admin-login')">Администраторын нэвтрэх</button>
+        <button class="nav-btn" data-page="admin-dashboard" onclick="navigateTo('admin-dashboard')">Администраторын самбар</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="sync-pill" id="realtimeStatusPill" title="Supabase Realtime холболтын төлөв">
+          <span class="sync-dot" id="realtimeDot"></span>
+          <span id="realtimeLabel">Realtime</span>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMobileNav()">☰ Цэс</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- 1. НҮҮР ХУУДАС -->
+    <section id="page-home" class="page-view active">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-badge">天时帝国 · 户籍部 — ЭЗЭНТ ГҮРНИЙ ТӨВ АРХИВ</div>
+          <h1 class="hero-h1">Тианши эзэнт гүрний төрийн бүртгэл</h1>
+          <p class="hero-motto">“Ард иргэдээ хамгаалж, үе удмаа тэмдэглэн үлдээж, эзэнт гүрний дэг журмыг сахин хамгаална.”</p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" onclick="navigateTo('census')">Эзэнт гүрний бүртгэлтэй танилцах</button>
+            <button class="btn btn-turquoise" onclick="navigateTo('clans')">Овгийн бүртгэлд нэвтрэх</button>
+            <button class="btn btn-outline" onclick="navigateTo('leader-dashboard')">Овгийн тэргүүний самбар</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Home Auto Stats -->
+      <div class="grid-5" style="margin-bottom:24px;">
+        <div class="stat-tile">
+          <div class="stat-label">Нийт бүртгэлтэй иргэд</div>
+          <div class="stat-value" id="homeTotalCitizens">0</div>
+          <div class="stat-meta">Эрэгтэй + Эмэгтэй + Хүүхэд</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Бүртгэлтэй овгууд</div>
+          <div class="stat-value" id="homeTotalClans">0</div>
+          <div class="stat-meta">Баталгаажсан Gmail бүртгэл</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Нийт хүүхдийн тоо</div>
+          <div class="stat-value" id="homeTotalChildren">0</div>
+          <div class="stat-meta">Улирлын тэтгэмж: 5,000</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Идэвхтэй төрийн албан хаагчид</div>
+          <div class="stat-value" id="homeActiveOfficials">0</div>
+          <div class="stat-meta">1–3 албан тушаалын бүртгэл</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Сарын хүн амын өөрчлөлт</div>
+          <div class="stat-value" id="homeMonthlyDelta">0</div>
+          <div class="stat-meta" id="homeMonthlyDeltaNote">Шинэ бүртгэл − Хасагдсан</div>
+        </div>
+      </div>
+
+      <!-- Administrative Structure Panel (2 Provinces + 2 Cities, highlighting Ханьжоу хот as Capital) -->
+      <div class="imperial-card" style="margin-bottom:24px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Тианши эзэнт гүрний засаг захиргааны бүтэц</h2>
+            <p class="section-subtitle">2 муж болон 2 хотын засаг захиргааны хуваарь ба бодит цагийн тооллогын үзүүлэлт</p>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="imperial-card" style="background:rgba(169,226,220,0.22);">
+            <span class="badge badge-jade">МУЖ №1</span>
+            <h3 style="margin:8px 0 6px; color:var(--dark-jade); font-size:20px;">Юаньюань муж</h3>
+            <p style="font-size:13.5px; color:var(--ink-muted); margin-bottom:10px;">Уулархаг бүс, түүхэн овог аймгууд болон эрдсийн арвин нөөц бүхий муж.</p>
+            <div id="adminStatYuanYuan" style="font-size:13px; font-weight:700; color:var(--deep-turquoise);">Овог: 0 · Хүн ам: 0</div>
+          </div>
+          <div class="imperial-card" style="background:rgba(245,166,196,0.22);">
+            <span class="badge">МУЖ №2</span>
+            <h3 style="margin:8px 0 6px; color:var(--dark-jade); font-size:20px;">Гуанжоу муж</h3>
+            <p style="font-size:13.5px; color:var(--ink-muted); margin-bottom:10px;">Худалдаа, өртөөний зам, усан боомт болон соёлын төвлөрөл бүхий өмнөд муж.</p>
+            <div id="adminStatGuangzhou" style="font-size:13px; font-weight:700; color:var(--deep-turquoise);">Овог: 0 · Хүн ам: 0</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="imperial-card" style="background:rgba(185,221,232,0.28);">
+            <span class="badge badge-jade">ХОТ №1</span>
+            <h3 style="margin:8px 0 6px; color:var(--dark-jade); font-size:20px;">Цзинь’Хуай хот</h3>
+            <p style="font-size:13.5px; color:var(--ink-muted); margin-bottom:10px;">Урлаг, яруу найраг, эдит урлал болон овгийн суурингуудын чухал хот.</p>
+            <div id="adminStatJinHuai" style="font-size:13px; font-weight:700; color:var(--deep-turquoise);">Овог: 0 · Хүн ам: 0</div>
+          </div>
+          <div class="imperial-card" style="background:linear-gradient(135deg, rgba(245,166,196,0.34), rgba(169,226,220,0.45)); border-color:var(--gold-accent);">
+            <span class="badge" style="background:var(--gold-accent); color:#fff; border-color:#b8863b;">★ ЭЗЭНТ ГҮРНИЙ НИЙСЛЭЛ</span>
+            <h3 style="margin:8px 0 6px; color:var(--dark-jade); font-size:20px;">Ханьжоу хот — Эзэнт гүрний нийслэл</h3>
+            <p style="font-size:13.5px; color:var(--ink-muted); margin-bottom:10px;">Эзэн хааны ордон, Бүртгэлийн яам, Шүүх ба Сангийн яам байрладаг төв нийслэл.</p>
+            <div id="adminStatHangzhou" style="font-size:13px; font-weight:700; color:var(--dark-jade);">Овог: 0 · Хүн ам: 0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Home Season Panel & Latest Announcements -->
+      <div class="grid-2">
+        <div class="season-card" id="homeSeasonPanel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="badge badge-jade">УЛИРЛЫН МЭДЭЭЛЛИЙН САМБАР</span>
+            <button class="btn btn-sm btn-outline" onclick="navigateTo('calendar')">Хуанли харах →</button>
+          </div>
+          <h3 id="homeSeasonTitle" style="font-size:22px; color:var(--dark-jade); margin-bottom:6px;">Улирал тодорхойлогдож байна...</h3>
+          <p id="homeSeasonDesc" style="font-size:14px; margin-bottom:10px;"></p>
+          <p id="homeSeasonCycle" style="font-size:12.5px; font-weight:700; color:var(--deep-turquoise);"></p>
+        </div>
+
+        <div class="imperial-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="font-size:18px; color:var(--dark-jade);">Сүүлийн үеийн албан ёсны мэдэгдэл</h3>
+            <button class="btn btn-sm btn-outline" onclick="navigateTo('announcements')">Бүгд →</button>
+          </div>
+          <div id="homeAnnouncementsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. БҮРТГЭЛИЙН ЯАМНЫ ТУХАЙ -->
+    <section id="page-ministry" class="page-view">
+      <div class="imperial-card" style="margin-bottom:20px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Бүртгэлийн яамны тухай · 户籍部</h2>
+            <p class="section-subtitle">Бүртгэлийн яам нь төрийн Бичгийн яамны чиг үүргийг давхар гүйцэтгэнэ</p>
+          </div>
+        </div>
+        <p style="margin-bottom:18px;">Тианши эзэнт гүрний Бүртгэлийн яам нь иргэдийн хүн амын тооллого, овог удмын бүртгэл, албан тушаал ба цалингийн бүртгэл, мөн төрийн бичиг хэргийн архивыг хариуцдаг төв захиргааны байгууллага юм.</p>
+
+        <div class="grid-3">
+          <div class="imperial-card">
+            <span class="badge badge-jade">ЧИГ ҮҮРЭГ А</span>
+            <h3 style="margin:10px 0; color:var(--dark-jade);">Хүн амын бүртгэл</h3>
+            <ul style="padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:6px;">
+              <li>Сар бүр хүн амын тооллого явуулах</li>
+              <li>Шинээр бүртгүүлсэн иргэдийг бүртгэх</li>
+              <li>Бүртгэлээс хасагдсан болон эзэнт гүрнээс явсан иргэдийг бүртгэх</li>
+              <li>Хүн амын тархалт болон газар зүйн байршлыг хянах</li>
+              <li>Ажилтай болон ажилгүй иргэдийн тоо гаргах</li>
+              <li>Эрэгтэй, эмэгтэй болон хүүхдийн бүртгэл хөтлөх</li>
+              <li>Өмнөх үеийн түүхэн мэдээллийг хадгалах</li>
+            </ul>
+          </div>
+
+          <div class="imperial-card">
+            <span class="badge">ЧИГ ҮҮРЭГ Б</span>
+            <h3 style="margin:10px 0; color:var(--dark-jade);">Захиргааны бичиг хэрэг</h3>
+            <ul style="padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:6px;">
+              <li>Эзэн хааны зарлиг бичих</li>
+              <li>Албан ёсны мэдэгдэл бэлтгэх</li>
+              <li>Төрийн хурлын товч тэмдэглэл бичих</li>
+              <li>Төрийн байгууллагын шийдвэрийг тэмдэглэх</li>
+              <li>Үндэсний группт иргэдийн nickname болон албан ёсны таних нэр бичих</li>
+              <li>Төрийн албан ёсны баримт бичгүүдийг хадгалах</li>
+            </ul>
+          </div>
+
+          <div class="imperial-card">
+            <span class="badge badge-jade">ЧИГ ҮҮРЭГ В</span>
+            <h3 style="margin:10px 0; color:var(--dark-jade);">Овгийн бүртгэл</h3>
+            <ul style="padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:6px;">
+              <li>Шинэ овог бүртгэх ба мэдээллийг хадгалах</li>
+              <li>Овгийн тэргүүнийг бүртгэх болон шинэчлэх</li>
+              <li>Овгийн гишүүдийг нэмэх, хасах</li>
+              <li>Овогт харьяалагдах хүүхдүүдийг бүртгэх</li>
+              <li>Овгийн түүхэн мэдээллийг хадгалах</li>
+              <li>Тэргүүн солигдсон үед удирдлагын мэдээллийг шинэчлэх</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ЭЗЭНТ ГҮРНИЙ ТООЛЛОГЫН САМБАР -->
+    <section id="page-census" class="page-view">
+      <div class="imperial-card" style="margin-bottom:20px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Эзэнт гүрний тооллогын самбар</h2>
+            <p class="section-subtitle">Мэдээллийн сангийн бодит өгөгдөлд суурилсан автомат тооллого ба интерактив графикууд</p>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <select id="censusMonthSelect" onchange="refreshAllAnalytics()" style="width:auto;">
+              <option value="1">1-р сар</option><option value="2">2-р сар</option><option value="3">3-р сар</option>
+              <option value="4">4-р сар</option><option value="5">5-р сар</option><option value="6">6-р сар</option>
+              <option value="7">7-р сар</option><option value="8">8-р сар</option><option value="9">9-р сар</option>
+              <option value="10">10-р сар</option><option value="11">11-р сар</option><option value="12" selected>12-р сар</option>
+            </select>
+            <button class="btn btn-sm btn-turquoise" onclick="navigateTo('monthly-report')">Сарын тооллогын тайлан →</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:18px;">
+          <div class="stat-tile"><div class="stat-label">Нийт хүн ам</div><div class="stat-value" id="cStatTotal">0</div></div>
+          <div class="stat-tile"><div class="stat-label">Шинээр бүртгүүлсэн иргэд</div><div class="stat-value" id="cStatNew">0</div></div>
+          <div class="stat-tile"><div class="stat-label">Бүртгэлээс хасагдсан иргэд</div><div class="stat-value" id="cStatRemoved">0</div></div>
+          <div class="stat-tile"><div class="stat-label">Хүн амын өсөлт / бууралт</div><div class="stat-value" id="cStatDelta">0</div></div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:22px;">
+          <div class="stat-tile"><div class="stat-label">Эрэгтэй хүн ам</div><div class="stat-value" id="cStatMale">0</div></div>
+          <div class="stat-tile"><div class="stat-label">Эмэгтэй хүн ам</div><div class="stat-value" id="cStatFemale">0</div></div>
+          <div class="stat-tile"><div class="stat-label">Ажилтай / Ажилгүй иргэд</div><div class="stat-value" id="cStatEmp">0 / 0</div></div>
+          <div class="stat-tile"><div class="stat-label">Хүүхдийн тоо</div><div class="stat-value" id="cStatChildren">0</div></div>
+        </div>
+
+        <!-- 7 Interactive Charts -->
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="imperial-card">
+            <h4 style="margin-bottom:10px; color:var(--dark-jade);">Хүн амын өсөлтийн диаграмм (Шугаман)</h4>
+            <canvas id="chartGrowthLine" height="200"></canvas>
+          </div>
+          <div class="imperial-card">
+            <h4 style="margin-bottom:10px; color:var(--dark-jade);">Хүйсийн харьцааны график (Дугуй)</h4>
+            <canvas id="chartGenderPie" height="200"></canvas>
+          </div>
+          <div class="imperial-card">
+            <h4 style="margin-bottom:10px; color:var(--dark-jade);">Хөдөлмөр эрхлэлтийн статистик</h4>
+            <canvas id="chartEmploymentBar" height="200"></canvas>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="imperial-card">
+            <h4 style="margin-bottom:10px; color:var(--dark-jade);">Бүс нутгийн тархалт (Муж ба Хот)</h4>
+            <canvas id="chartRegionBar" height="210"></canvas>
+          </div>
+          <div class="imperial-card">
+            <h4 style="margin-bottom:10px; color:var(--dark-jade);">Овгоор ангилсан хүн ам</h4>
+            <canvas id="chartClanBar" height="210"></canvas>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="imperial-card">
+            <h4 style="margin-bottom:10px; color:var(--dark-jade);">Төрийн албан тушаалаар ангилсан хүн ам</h4>
+            <canvas id="chartPositionBar" height="210"></canvas>
+          </div>
+          <div class="imperial-card">
+            <h4 style="margin-bottom:10px; color:var(--dark-jade);">Сарын хүн амын харьцуулалт</h4>
+            <canvas id="chartMonthlyTrend" height="210"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. САРЫН ТООЛЛОГЫН ТАЙЛАН -->
+    <section id="page-monthly-report" class="page-view">
+      <div class="imperial-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Сарын тооллогын тайлан</h2>
+            <p class="section-subtitle">Нийтлэгдсэн сарын тооллогын архив ба түүхэн үзүүлэлтүүд (өөрчлөгдөхөөс хамгаалагдсан)</p>
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="exportCensusCSV()">CSV Экспортлох</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="stat-tile">
+            <div class="stat-label">Одоогийн сарын бүртгэл</div>
+            <div class="stat-value" id="repCurrentMonthCount">0</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Өмнөх сарын бүртгэл</div>
+            <div class="stat-value" id="repPrevMonthCount">0</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Жилийн нийт бүртгэл</div>
+            <div class="stat-value" id="repYearTotalCount">0</div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:12px; color:var(--dark-jade);">Нийтлэгдсэн тооллогын тайлангийн архив</h3>
+        <div class="table-wrap" style="margin-bottom:24px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Он / Сар</th>
+                <th>Нийт хүн ам</th>
+                <th>Эрэгтэй</th>
+                <th>Эмэгтэй</th>
+                <th>Хүүхэд</th>
+                <th>Ажилтай</th>
+                <th>Ажилгүй</th>
+                <th>Тэмдэглэл</th>
+              </tr>
+            </thead>
+            <tbody id="publishedReportsTbody"></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-bottom:12px; color:var(--dark-jade);">Муж ба хотоор ангилсан нарийвчилсан тооллого</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Засаг захиргааны нэгж</th>
+                <th>Овгийн тоо</th>
+                <th>Нийт иргэд</th>
+                <th>Эрэгтэй</th>
+                <th>Эмэгтэй</th>
+                <th>Хүүхэд</th>
+                <th>Ажилтай</th>
+                <th>Ажилгүй</th>
+              </tr>
+            </thead>
+            <tbody id="regionBreakdownTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ОВГИЙН БҮРТГЭЛ — ОВОГ БАЙГУУЛАХ СИСТЕМ (GMAIL-ONLY) -->
+    <section id="page-clans" class="page-view">
+      <div class="grid-2" style="align-items:start;">
+        <div class="imperial-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Шинэ овог байгуулах (Gmail баталгаажуулалт)</h2>
+              <p class="section-subtitle">Зөвхөн <strong>@gmail.com</strong> хаягаар баталгаажсан Овгийн тэргүүн овог бүртгэнэ</p>
+            </div>
+          </div>
+          <form id="createClanForm" onsubmit="handleCreateClan(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>1. Овгийн нэр *</label>
+                <input type="text" id="clanNameInput" required placeholder="Жишээ: Бэйфөн овог" />
+              </div>
+              <div class="form-group">
+                <label>2. Gmail хаяг (зөвхөн @gmail.com) *</label>
+                <input type="email" id="clanEmailInput" required placeholder="ovgiinterguun@gmail.com" />
+              </div>
+              <div class="form-group">
+                <label>3. Нууц үг (6+ тэмдэгт) *</label>
+                <input type="password" id="clanPasswordInput" required minlength="6" placeholder="••••••••" />
+              </div>
+              <div class="form-group">
+                <label>4. Нууц үг баталгаажуулах *</label>
+                <input type="password" id="clanPasswordConfirmInput" required minlength="6" placeholder="••••••••" />
+              </div>
+              <div class="form-group full">
+                <label>5. Овгийн уриа / уриа үг *</label>
+                <input type="text" id="clanMottoInput" required placeholder="Үнэнч журам, мөнх удам..." />
+              </div>
+              <div class="form-group">
+                <label>6. Овгийн лого (Зураг байршуулах) *</label>
+                <input type="file" id="clanLogoInput" accept="image/*" required />
+              </div>
+              <div class="form-group">
+                <label>7. Овгийн тэргүүний нэр *</label>
+                <input type="text" id="clanLeaderNameInput" required placeholder="Овгийн тэргүүний бүтэн нэр" />
+              </div>
+              <div class="form-group">
+                <label>9. Муж *</label>
+                <select id="clanProvinceInput" required>
+                  <option value="">— Муж сонгох —</option>
+                  <option value="Юаньюань муж">Юаньюань муж</option>
+                  <option value="Гуанжоу муж">Гуанжоу муж</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>10. Хот *</label>
+                <select id="clanCityInput" required>
+                  <option value="">— Хот сонгох —</option>
+                  <option value="Цзинь’Хуай хот">Цзинь’Хуай хот</option>
+                  <option value="Ханьжоу хот">Ханьжоу хот (Нийслэл)</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>8. Овгийн танилцуулга *</label>
+                <textarea id="clanIntroInput" required placeholder="Овгийн түүх, гарал угсаа, уламжлалын танилцуулга..."></textarea>
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn btn-primary" id="createClanSubmitBtn">Баталгаажуулах имэйл илгээж овог бүртгэх</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="imperial-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Бүртгэлтэй овгуудын жагсаалт</h2>
+              <p class="section-subtitle">Карт дээр дарж дэлгэрэнгүй профайлыг нээнэ үү</p>
+            </div>
+          </div>
+          <div style="margin-bottom:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <input type="text" id="clanSearchInput" placeholder="Овгийн нэрээр хайх..." oninput="renderClansGrid()" style="flex:1; min-width:180px;" />
+            <select id="clanFilterProvince" onchange="renderClansGrid()" style="width:auto;">
+              <option value="">Бүх муж</option>
+              <option value="Юаньюань муж">Юаньюань муж</option>
+              <option value="Гуанжоу муж">Гуанжоу муж</option>
+            </select>
+            <select id="clanFilterCity" onchange="renderClansGrid()" style="width:auto;">
+              <option value="">Бүх хот</option>
+              <option value="Цзинь’Хуай хот">Цзинь’Хуай хот</option>
+              <option value="Ханьжоу хот">Ханьжоу хот (Нийслэл)</option>
+            </select>
+          </div>
+          <div id="clansDirectoryGrid" style="display:grid; grid-template-columns:1fr; gap:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ОВГИЙН ДЭЛГЭРЭНГҮЙ ПРОФАЙЛ -->
+    <section id="page-clan-profile" class="page-view">
+      <div class="imperial-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="cpTitle">Овгийн дэлгэрэнгүй профайл</h2>
+            <p class="section-subtitle" id="cpSubtitle">Овгийн тэмдэг, уриа, гишүүд ба хүүхдийн бүртгэл</p>
+          </div>
+          <button class="btn btn-sm btn-outline" onclick="navigateTo('clans')">← Овгийн бүртгэл рүү буцах</button>
+        </div>
+        <div id="clanProfileContent"></div>
+      </div>
+    </section>
+
+    <!-- 7. ОВГИЙН ТЭРГҮҮНИЙ УДИРДЛАГЫН САМБАР -->
+    <section id="page-leader-dashboard" class="page-view">
+      <div class="imperial-card" id="leaderAuthBox" style="margin-bottom:20px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Овгийн тэргүүний нэвтрэх хэсэг</h2>
+            <p class="section-subtitle">Баталгаажсан Gmail хаяг болон нууц үгээр нэвтэрч өөрийн овгийг удирдана</p>
+          </div>
+        </div>
+        <form id="leaderLoginForm" onsubmit="handleLeaderLogin(event)" class="form-grid" style="max-width:680px;">
+          <div class="form-group">
+            <label>Баталгаажсан Gmail хаяг</label>
+            <input type="email" id="leaderLoginEmail" required placeholder="leader@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>Нууц үг</label>
+            <input type="password" id="leaderLoginPassword" required placeholder="••••••••" />
+          </div>
+          <div class="form-group full" style="flex-direction:row; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-turquoise">Нэвтрэх</button>
+            <button type="button" class="btn btn-outline" onclick="handlePasswordResetPrompt()">Нууц үг сэргээх</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="leaderWorkspace" style="display:none;">
+        <div class="imperial-card" style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <span class="badge badge-jade">ОВГИЙН ТЭРГҮҮНИЙ УДИРДЛАГА</span>
+              <h2 class="section-title" id="ldClanHeading" style="margin-top:6px;">Овгийн самбар</h2>
+              <p id="ldClanStatsLine" style="font-size:13.5px; color:var(--deep-turquoise); font-weight:700;"></p>
+            </div>
+            <button class="btn btn-sm btn-outline" onclick="handleLogout()">Гарах</button>
+          </div>
+        </div>
+
+        <div class="tabs-bar">
+          <button class="tab-btn active" onclick="switchLeaderTab('ld-profile', this)">Овгийн мэдээлэл засах</button>
+          <button class="tab-btn" onclick="switchLeaderTab('ld-add-member', this)">Гишүүн нэмэх (Ноён / Авхай)</button>
+          <button class="tab-btn" onclick="switchLeaderTab('ld-members', this)">Гишүүдийн жагсаалт & Засвар</button>
+          <button class="tab-btn" onclick="switchLeaderTab('ld-children', this)">Хүүхэд нэмэх & Удирдах</button>
+        </div>
+
+        <!-- Tab 1: Edit Clan Profile -->
+        <div id="ld-profile" class="sub-panel active imperial-card">
+          <h3 style="margin-bottom:14px; color:var(--dark-jade);">Овгийн уриа, лого, байршил болон тэргүүний мэдээлэл шинэчлэх</h3>
+          <form id="updateClanProfileForm" onsubmit="handleUpdateClanProfile(event)" class="form-grid">
+            <div class="form-group">
+              <label>Овгийн тэргүүний нэр</label>
+              <input type="text" id="ldLeaderName" required />
+            </div>
+            <div class="form-group">
+              <label>Овгийн уриа</label>
+              <input type="text" id="ldMotto" required />
+            </div>
+            <div class="form-group">
+              <label>Овгийн муж</label>
+              <select id="ldProvince" required>
+                <option value="Юаньюань муж">Юаньюань муж</option>
+                <option value="Гуанжоу муж">Гуанжоу муж</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Овгийн хот</label>
+              <select id="ldCity" required>
+                <option value="Цзинь’Хуай хот">Цзинь’Хуай хот</option>
+                <option value="Ханьжоу хот">Ханьжоу хот</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Шинэ лого (заавал биш)</label>
+              <input type="file" id="ldLogoFile" accept="image/*" />
+            </div>
+            <div class="form-group full">
+              <label>Овгийн танилцуулга</label>
+              <textarea id="ldIntro" required></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Овгийн мэдээлэл хадгалах</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 2: Add Member (Ноён / Авхай) with 1-3 positions -->
+        <div id="ld-add-member" class="sub-panel imperial-card">
+          <h3 style="margin-bottom:14px; color:var(--dark-jade);">Шинэ гишүүн бүртгэх (1–3 албан тушаал / ажил сонгох боломжтой)</h3>
+          <form id="leaderAddCitizenForm" onsubmit="handleSaveCitizen(event, 'leader')" class="form-grid">
+            <div class="form-group">
+              <label>Хүйс / Маягтын төрөл *</label>
+              <select id="citGender" required onchange="syncGenderFormLabels()">
+                <option value="Эрэгтэй">НОЁН — Эрэгтэй гишүүн</option>
+                <option value="Эмэгтэй">АВХАЙ — Эмэгтэй гишүүн</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Өөрийн нэр *</label>
+              <input type="text" id="citFullName" required placeholder="Иргэний нэр" />
+            </div>
+            <div class="form-group">
+              <label>Нас *</label>
+              <input type="number" id="citAge" min="14" max="150" required value="22" />
+            </div>
+            <div class="form-group">
+              <label>Овгийн зэрэг дэв / цол *</label>
+              <input type="text" id="citClanRank" required placeholder="Жишээ: Ууган хүү / Хатагтай" />
+            </div>
+            <div class="form-group">
+              <label>Хөдөлмөр эрхлэлтийн байдал *</label>
+              <select id="citEmploymentStatus" required onchange="togglePositionSlots()">
+                <option value="Ажилтай">Ажилтай</option>
+                <option value="Ажилгүй">Ажилгүй (Сард 3,500)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Оршин суугаа муж *</label>
+              <select id="citProvince" required>
+                <option value="Юаньюань муж">Юаньюань муж</option>
+                <option value="Гуанжоу муж">Гуанжоу муж</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Оршин суугаа хот *</label>
+              <select id="citCity" required>
+                <option value="Цзинь’Хуай хот">Цзинь’Хуай хот</option>
+                <option value="Ханьжоу хот">Ханьжоу хот</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Хаяг (Нийгмийн сүлжээний профайлын холбоос)</label>
+              <input type="url" id="citSocialUrl" placeholder="https://..." />
+            </div>
+
+            <!-- 1 to 3 searchable positions -->
+            <div class="form-group full" id="positionSlotsContainer">
+              <label>Төрийн албан тушаал / эрхэлдэг ажил (1–3 сонголт, хайлттай жагсаалт)</label>
+              <div class="grid-3" style="margin-top:6px;">
+                <div>
+                  <input type="text" placeholder="1-р албан тушаал хайх..." oninput="filterPositionSelect(this, 'posSelect1')" style="margin-bottom:6px;" />
+                  <select id="posSelect1" class="pos-select" onchange="updateCalculatedSalaryPreview()"></select>
+                </div>
+                <div>
+                  <input type="text" placeholder="2-р албан тушаал хайх (заавал биш)..." oninput="filterPositionSelect(this, 'posSelect2')" style="margin-bottom:6px;" />
+                  <select id="posSelect2" class="pos-select" onchange="updateCalculatedSalaryPreview()"></select>
+                </div>
+                <div>
+                  <input type="text" placeholder="3-р албан тушаал хайх (заавал биш)..." oninput="filterPositionSelect(this, 'posSelect3')" style="margin-bottom:6px;" />
+                  <select id="posSelect3" class="pos-select" onchange="updateCalculatedSalaryPreview()"></select>
+                </div>
+              </div>
+              <div id="citCalculatedSalaryNote" style="margin-top:8px; font-weight:700; color:var(--dark-jade); font-size:13.5px;"></div>
+            </div>
+
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Гишүүн бүртгэх</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 3: Clan Members List -->
+        <div id="ld-members" class="sub-panel imperial-card">
+          <h3 style="margin-bottom:12px; color:var(--dark-jade);">Овгийн бүртгэлтэй гишүүд (Ноён / Авхай)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Нэр</th>
+                  <th>Хүйс</th>
+                  <th>Нас</th>
+                  <th>Цол</th>
+                  <th>Албан тушаал (1–3)</th>
+                  <th>Цалин</th>
+                  <th>Байршил</th>
+                  <th>Сошиал хаяг</th>
+                  <th>Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="ldMembersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: Clan Children -->
+        <div id="ld-children" class="sub-panel imperial-card">
+          <h3 style="margin-bottom:12px; color:var(--dark-jade);">Хүүхэд бүртгэх (Улирлын тэтгэмж: 5,000)</h3>
+          <form id="leaderAddChildForm" onsubmit="handleSaveChild(event, 'leader')" class="form-grid" style="margin-bottom:20px;">
+            <div class="form-group">
+              <label>Хүүхдийн нэр *</label>
+              <input type="text" id="chName" required />
+            </div>
+            <div class="form-group">
+              <label>Нас *</label>
+              <input type="number" id="chAge" min="0" max="17" required value="8" />
+            </div>
+            <div class="form-group">
+              <label>Эцэг *</label>
+              <input type="text" id="chFather" required />
+            </div>
+            <div class="form-group">
+              <label>Эх *</label>
+              <input type="text" id="chMother" required />
+            </div>
+            <div class="form-group">
+              <label>Овгийн зэрэг дэв / цол *</label>
+              <select id="chRank" required>
+                <option value="Залуу ноён">Залуу ноён</option>
+                <option value="Жүнж">Жүнж</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Боловсрол *</label>
+              <select id="chEducation" required>
+                <option value="Фүше Өргөөнд">Фүше Өргөөнд</option>
+                <option value="Гэрийн боловсрол">Гэрийн боловсрол</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Хүйс *</label>
+              <select id="chGender" required>
+                <option value="Эрэгтэй">Эрэгтэй</option>
+                <option value="Эмэгтэй">Эмэгтэй</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Муж *</label>
+              <select id="chProvince" required>
+                <option value="Юаньюань муж">Юаньюань муж</option>
+                <option value="Гуанжоу муж">Гуанжоу муж</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Хот *</label>
+              <select id="chCity" required>
+                <option value="Цзинь’Хуай хот">Цзинь’Хуай хот</option>
+                <option value="Ханьжоу хот">Ханьжоу хот</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Хаяг (Сошиал холбоос / байршил)</label>
+              <input type="text" id="chAddress" placeholder="https://... эсвэл хаяг" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Хүүхэд бүртгэх</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Нэр</th>
+                  <th>Нас</th>
+                  <th>Эцэг / Эх</th>
+                  <th>Цол</th>
+                  <th>Боловсрол</th>
+                  <th>Улирлын тэтгэмж</th>
+                  <th>Байршил</th>
+                  <th>Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="ldChildrenTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ИРГЭНИЙ БҮРТГЭЛ (НОЁН & АВХАЙ МАЯГТУУД + ХАЙЛТ/ШҮҮЛТҮҮР) -->
+    <section id="page-citizens" class="page-view">
+      <div class="imperial-card" style="margin-bottom:20px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Иргэний бүртгэл — НОЁН ба АВХАЙ маягт</h2>
+            <p class="section-subtitle">Эрэгтэй (НОЁН) болон эмэгтэй (АВХАЙ) иргэдийн бүртгэл, хайлт, шүүлтүүр ба сошиал хаягийн холбоос</p>
+          </div>
+        </div>
+
+        <!-- Search & Multi-filter bar -->
+        <div class="form-grid" style="margin-bottom:18px; background:rgba(169,226,220,0.18); padding:14px; border-radius:14px;">
+          <div class="form-group">
+            <label>Нэр, овог эсвэл албан тушаалаар хайх</label>
+            <input type="text" id="citSearchText" placeholder="Нэр, овог, албан тушаал..." oninput="renderCitizensDirectory()" />
+          </div>
+          <div class="form-group">
+            <label>Хүйс</label>
+            <select id="citFilterGender" onchange="renderCitizensDirectory()">
+              <option value="">Бүгд</option>
+              <option value="Эрэгтэй">Эрэгтэй (Ноён)</option>
+              <option value="Эмэгтэй">Эмэгтэй (Авхай)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Хөдөлмөр эрхлэлт</label>
+            <select id="citFilterEmp" onchange="renderCitizensDirectory()">
+              <option value="">Бүгд</option>
+              <option value="Ажилтай">Ажилтай</option>
+              <option value="Ажилгүй">Ажилгүй</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Муж</label>
+            <select id="citFilterProvince" onchange="renderCitizensDirectory()">
+              <option value="">Бүх муж</option>
+              <option value="Юаньюань муж">Юаньюань муж</option>
+              <option value="Гуанжоу муж">Гуанжоу муж</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Хот</label>
+            <select id="citFilterCity" onchange="renderCitizensDirectory()">
+              <option value="">Бүх хот</option>
+              <option value="Цзинь’Хуай хот">Цзинь’Хуай хот</option>
+              <option value="Ханьжоу хот">Ханьжоу хот (Нийслэл)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Овог</label>
+            <select id="citFilterClan" onchange="renderCitizensDirectory()">
+              <option value="">Бүх овог</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Нэр</th>
+                <th>Овог (Тэргүүн)</th>
+                <th>Хүйс</th>
+                <th>Нас</th>
+                <th>Цол</th>
+                <th>Албан тушаал (1–3)</th>
+                <th>Сарын цалин</th>
+                <th>Муж / Хот</th>
+                <th>Хаяг</th>
+              </tr>
+            </thead>
+            <tbody id="publicCitizensTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ХҮҮХДИЙН БҮРТГЭЛ -->
+    <section id="page-children" class="page-view">
+      <div class="imperial-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Хүүхдийн бүртгэл · Улирлын тэтгэмж (5,000)</h2>
+            <p class="section-subtitle">Залуу ноён, Жүнж цолтой хүүхдүүд ба Фүше Өргөө / Гэрийн боловсролын бүртгэл</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Хүүхдийн нэр</th>
+                <th>Овог</th>
+                <th>Нас</th>
+                <th>Эцэг / Эх</th>
+                <th>Цол</th>
+                <th>Боловсрол</th>
+                <th>Хүйс</th>
+                <th>Улирлын тэтгэмж</th>
+                <th>Муж / Хот</th>
+                <th>Хаяг</th>
+              </tr>
+            </thead>
+            <tbody id="publicChildrenTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. ТӨРИЙН БАЙГУУЛЛАГУУД -->
+    <section id="page-agencies" class="page-view">
+      <div class="imperial-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Төрийн байгууллагууд ба яамд</h2>
+            <p class="section-subtitle">Яамдаар хайлт хийж албан хаагчдын тоо ба албан тушаалыг харна уу</p>
+          </div>
+          <input type="text" id="agencySearchInput" placeholder="Яам эсвэл байгууллагаар хайх..." oninput="renderAgencies()" style="max-width:280px;" />
+        </div>
+        <div id="agenciesListGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- 11. АЛБАН ТУШААЛ БА ЦАЛИНГИЙН МЭДЭЭЛЛИЙН САН -->
+    <section id="page-salaries" class="page-view">
+      <div class="imperial-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Албан тушаал ба цалингийн мэдээллийн сан</h2>
+            <p class="section-subtitle">I–V ангиллын бүх албан ёсны монгол нэршил ба цалингийн хэмжээ (өөрчлөгдөөгүй)</p>
+          </div>
+          <input type="text" id="salarySearchInput" placeholder="Албан тушаал эсвэл ангиллаар хайх..." oninput="renderSalaryDatabase()" style="max-width:300px;" />
+        </div>
+
+        <div class="imperial-card" style="background:rgba(245,166,196,0.16); margin-bottom:18px;">
+          <strong>Цалингийн чухал журам:</strong> Иргэн 1–3 албан тушаал сонгоход харгалзах цалин автоматаар бүртгэгдэнэ. Овгийн тэргүүн албан ёсны цалингийн хэмжээг өөрчлөх эрхгүй (зөвхөн Администратор). Сарын цалин ба улирлын хүүхдийн тэтгэмж (5,000) тусад нь ангилагдана. Албан тушаал солих үед өмнөх цалингийн түүх хадгалагдана.
+        </div>
+
+        <div id="salaryCategoriesContainer"></div>
+      </div>
+    </section>
+
+    <!-- 12. УЛИРЛЫН ХУАНЛИ -->
+    <section id="page-calendar" class="page-view">
+      <div class="imperial-card" style="margin-bottom:20px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Улирлын хуанли — Эзэнт гүрний улирлууд</h2>
+            <p class="section-subtitle">Хавар · Зун · Намар · Өвөл (1–15 ба 16–31 өдрийн хагас сарын мөчлөг)</p>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <label style="margin:0;">Сар сонгох:</label>
+            <select id="calendarMonthPicker" onchange="renderSeasonalCalendar()" style="width:auto;">
+              <option value="1">1-р сар</option><option value="2">2-р сар</option><option value="3">3-р сар</option>
+              <option value="4">4-р сар</option><option value="5">5-р сар</option><option value="6">6-р сар</option>
+              <option value="7">7-р сар</option><option value="8">8-р сар</option><option value="9">9-р сар</option>
+              <option value="10">10-р сар</option><option value="11">11-р сар</option><option value="12">12-р сар</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="season-card" id="calendarActiveBanner" style="margin-bottom:20px;"></div>
+
+        <div class="grid-4" style="margin-bottom:22px;">
+          <div class="imperial-card">
+            <span class="badge">ХАВАР — Spring</span>
+            <p style="font-size:13.5px; margin-top:8px;">Чавганы цэцэг, ягаан цэцэгс, ногоон хулс.</p>
+          </div>
+          <div class="imperial-card">
+            <span class="badge badge-jade">ЗУН — Summer</span>
+            <p style="font-size:13.5px; margin-top:8px;">Бадамлянхуа цэцгийн цөөрөм, ногоон уулс, хүрхрээ.</p>
+          </div>
+          <div class="imperial-card">
+            <span class="badge">НАМАР — Autumn</span>
+            <p style="font-size:13.5px; margin-top:8px;">Алтлаг модод, унаж буй навч, дулаан өнгийн байгаль.</p>
+          </div>
+          <div class="imperial-card">
+            <span class="badge badge-jade">ӨВӨЛ — Winter</span>
+            <p style="font-size:13.5px; margin-top:8px;">Цасаар хучигдсан уулс, мөстсөн гол мөрөн, цагаан цэцэгс.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Сар</th>
+                <th>1–15 Өдөр</th>
+                <th>16–Сүүлийн өдөр</th>
+              </tr>
+            </thead>
+            <tbody id="seasonCycleTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. ЭЗЭН ХААНЫ ЗАРЛИГ -->
+    <section id="page-edicts" class="page-view">
+      <div class="imperial-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Эзэн хааны зарлиг ба албан ёсны баримт бичиг</h2>
+            <p class="section-subtitle">Хуйлмал бичиг загварын зарлиг, хурлын тэмдэглэл, захиргааны шийдвэрүүд</p>
+          </div>
+          <input type="text" id="edictSearchInput" placeholder="Гарчиг эсвэл агуулгаар хайх..." oninput="renderEdicts()" style="max-width:280px;" />
+        </div>
+        <div id="edictsContainer" style="display:flex; flex-direction:column; gap:18px;"></div>
+      </div>
+    </section>
+
+    <!-- 14. ТӨРИЙН МЭДЭГДЭЛ -->
+    <section id="page-announcements" class="page-view">
+      <div class="imperial-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Төрийн мэдэгдэл</h2>
+            <p class="section-subtitle">Бүртгэлийн яам ба төрийн байгууллагуудын албан ёсны зарлалууд</p>
+          </div>
+        </div>
+        <div id="announcementsContainer" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- 15. ЭЗЭНТ ГҮРНИЙ БЛОГ -->
+    <section id="page-blog" class="page-view">
+      <div class="imperial-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Эзэнт гүрний блог</h2>
+            <p class="section-subtitle">Түүх, соёлын уламжлал, овгийн зарлал ба хүн амын нийтлэлүүд</p>
+          </div>
+          <select id="blogCategoryFilter" onchange="renderBlogPosts()" style="width:auto;">
+            <option value="">Бүх ангилал</option>
+            <option value="Эзэнт гүрний түүх">Эзэнт гүрний түүх</option>
+            <option value="Төрийн мэдээ">Төрийн мэдээ</option>
+            <option value="Овгийн зарлал">Овгийн зарлал</option>
+            <option value="Соёлын уламжлал">Соёлын уламжлал</option>
+            <option value="Хүн амын тайлан">Хүн амын тайлан</option>
+            <option value="Эзэн хааны зарлиг">Эзэн хааны зарлиг</option>
+            <option value="Түүхэн архив">Түүхэн архив</option>
+          </select>
+        </div>
+        <div id="blogPostsGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 16. ТҮҮХЭН АРХИВ -->
+    <section id="page-archive" class="page-view">
+      <div class="imperial-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Түүхэн архив</h2>
+            <p class="section-subtitle">Бүртгэлээс хасагдсан иргэдийн түүхэн бүртгэл ба цалингийн түүх</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Нэр</th>
+                <th>Овог</th>
+                <th>Хүйс</th>
+                <th>Төлөв / Шалтгаан</th>
+                <th>Өмнөх албан тушаал ба цалин</th>
+                <th>Огноо</th>
+              </tr>
+            </thead>
+            <tbody id="historicalArchiveTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. АДМИНИСТРАТОРЫН НЭВТРЭХ ХЭСЭГ -->
+    <section id="page-admin-login" class="page-view">
+      <div class="imperial-card" style="max-width:540px; margin:0 auto;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Администраторын нэвтрэх хэсэг</h2>
+            <p class="section-subtitle">Supabase Authentication ба сервер талын эрхийн баталгаажуулалт</p>
+          </div>
+        </div>
+        <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="form-grid">
+          <div class="form-group full">
+            <label>Администраторын имэйл хаяг</label>
+            <input type="email" id="adminEmailInput" required placeholder="admin@tianshi.gov.mn" />
+          </div>
+          <div class="form-group full">
+            <label>Нууц үг</label>
+            <input type="password" id="adminPasswordInput" required placeholder="••••••••" />
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-turquoise">Администратороор нэвтрэх</button>
+          </div>
+        </form>
+
+        <!-- Mandatory first-login password change panel -->
+        <div id="forcePasswordChangeBox" style="display:none; margin-top:20px; padding-top:18px; border-top:1.5px dashed var(--rose-pink);">
+          <h3 style="color:var(--dark-jade); margin-bottom:8px;">Анхны нэвтрэлт: Нууц үг солих шаардлагатай</h3>
+          <p style="font-size:13px; color:var(--ink-muted); margin-bottom:12px;">Аюулгүй байдлын үүднээс шинэ нууц үг оруулж баталгаажуулна уу.</p>
+          <form onsubmit="handleAdminPasswordChange(event)" class="form-grid">
+            <div class="form-group full">
+              <label>Шинэ нууц үг (8+ тэмдэгт)</label>
+              <input type="password" id="newAdminPasswordInput" required minlength="8" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Нууц үг шинэчлэх</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18. АДМИНИСТРАТОРЫН УДИРДЛАГЫН САМБАР -->
+    <section id="page-admin-dashboard" class="page-view">
+      <div id="adminLockedNotice" class="imperial-card">
+        <h2 class="section-title">Хандах эрх хязгаарлагдмал</h2>
+        <p style="margin:10px 0 16px;">Энэ хуудсанд зөвхөн баталгаажсан <strong>Administrator</strong> эрхтэй хэрэглэгч нэвтэрнэ.</p>
+        <button class="btn btn-turquoise" onclick="navigateTo('admin-login')">Администраторын нэвтрэх хэсэг рүү очих</button>
+      </div>
+
+      <div id="adminWorkspace" style="display:none;">
+        <div class="imperial-card" style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <span class="badge">ТӨВ АДМИНИСТРАТОР</span>
+              <h2 class="section-title" style="margin-top:6px;">Администраторын удирдлагын самбар</h2>
+            </div>
+            <button class="btn btn-sm btn-outline" onclick="handleLogout()">Гарах</button>
+          </div>
+        </div>
+
+        <div class="tabs-bar">
+          <button class="tab-btn active" onclick="switchAdminTab('adm-citizens', this)">Иргэдийн удирдлага</button>
+          <button class="tab-btn" onclick="switchAdminTab('adm-clans', this)">Овгийн удирдлага</button>
+          <button class="tab-btn" onclick="switchAdminTab('adm-children', this)">Хүүхдийн удирдлага</button>
+          <button class="tab-btn" onclick="switchAdminTab('adm-salaries', this)">Цалингийн сан засах</button>
+          <button class="tab-btn" onclick="switchAdminTab('adm-content', this)">Зарлиг / Мэдэгдэл / Блог</button>
+          <button class="tab-btn" onclick="switchAdminTab('adm-census', this)">Тооллогын тайлан нийтлэх</button>
+          <button class="tab-btn" onclick="switchAdminTab('adm-audit', this)">Үйл ажиллагааны түүх (Audit Log)</button>
+        </div>
+
+        <!-- Admin Tab 1: Citizens -->
+        <div id="adm-citizens" class="sub-panel active imperial-card">
+          <h3 style="margin-bottom:12px; color:var(--dark-jade);">Бүх иргэдийг удирдах</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Нэр</th>
+                  <th>Овог</th>
+                  <th>Хүйс</th>
+                  <th>Албан тушаал</th>
+                  <th>Цалин</th>
+                  <th>Байршил</th>
+                  <th>Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="admCitizensTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Tab 2: Clans -->
+        <div id="adm-clans" class="sub-panel imperial-card">
+          <h3 style="margin-bottom:12px; color:var(--dark-jade);">Бүх овгийг удирдах</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Овгийн нэр</th>
+                  <th>Тэргүүн</th>
+                  <th>Gmail</th>
+                  <th>Муж / Хот</th>
+                  <th>Уриа</th>
+                  <th>Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="admClansTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: Children -->
+        <div id="adm-children" class="sub-panel imperial-card">
+          <h3 style="margin-bottom:12px; color:var(--dark-jade);">Хүүхдийн бүртгэлийг удирдах</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Нэр</th>
+                  <th>Овог</th>
+                  <th>Нас</th>
+                  <th>Цол</th>
+                  <th>Боловсрол</th>
+                  <th>Байршил</th>
+                  <th>Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="admChildrenTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Tab 4: Edit Salaries -->
+        <div id="adm-salaries" class="sub-panel imperial-card">
+          <h3 style="margin-bottom:12px; color:var(--dark-jade);">Албан тушаалын цалин шинэчлэх</h3>
+          <form onsubmit="handleAdminUpdateSalary(event)" class="form-grid" style="max-width:640px;">
+            <div class="form-group">
+              <label>Албан тушаал сонгох</label>
+              <select id="admSalaryPositionSelect"></select>
+            </div>
+            <div class="form-group">
+              <label>Шинэ цалин</label>
+              <input type="number" id="admNewSalaryInput" required min="0" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-turquoise">Цалин шинэчлэх</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Admin Tab 5: Publish Edict / Announcement / Blog -->
+        <div id="adm-content" class="sub-panel imperial-card">
+          <h3 style="margin-bottom:12px; color:var(--dark-jade);">Зарлиг / Мэдэгдэл / Блог нийтлэх</h3>
+          <form onsubmit="handleAdminPublishContent(event)" class="form-grid">
+            <div class="form-group">
+              <label>Төрөл</label>
+              <select id="admContentType" required>
+                <option value="edict">Эзэн хааны зарлиг / Баримт бичиг</option>
+                <option value="announcement">Төрийн мэдэгдэл</option>
+                <option value="blog">Эзэнт гүрний блог</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Ангилал</label>
+              <input type="text" id="admContentCategory" required placeholder="Жишээ: Эзэн хааны зарлиг / Төрийн мэдээ" />
+            </div>
+            <div class="form-group">
+              <label>Гарчиг</label>
+              <input type="text" id="admContentTitle" required />
+            </div>
+            <div class="form-group">
+              <label>Зохиогч</label>
+              <input type="text" id="admContentAuthor" required value="Бүртгэлийн яам" />
+            </div>
+            <div class="form-group">
+              <label>Нэмэлт зураг (Supabase Storage)</label>
+              <input type="file" id="admContentImage" accept="image/*" />
+            </div>
+            <div class="form-group">
+              <label>Түлхүүр үгс (Блогт)</label>
+              <input type="text" id="admContentKeywords" placeholder="түүх, тооллого, зарлиг" />
+            </div>
+            <div class="form-group full">
+              <label>Үндсэн агуулга</label>
+              <textarea id="admContentBody" required></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Нийтлэх</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Admin Tab 6: Publish Monthly Census -->
+        <div id="adm-census" class="sub-panel imperial-card">
+          <h3 style="margin-bottom:12px; color:var(--dark-jade);">Сарын тооллогын тайлан нийтлэх</h3>
+          <form onsubmit="handlePublishMonthlyCensus(event)" class="form-grid" style="max-width:600px;">
+            <div class="form-group">
+              <label>Он</label>
+              <input type="number" id="pubCensusYear" value="2026" required />
+            </div>
+            <div class="form-group">
+              <label>Сар (1–12)</label>
+              <select id="pubCensusMonth" required>
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                <option value="10">10</option><option value="11">11</option><option value="12" selected>12</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Тайлангийн тэмдэглэл</label>
+              <input type="text" id="pubCensusNote" placeholder="Сар бүрийн албан ёсны тооллогын тайлан" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-turquoise">Тайлан нийтлэх ба түүхэнд хадгалах</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Admin Tab 7: Audit Logs -->
+        <div id="adm-audit" class="sub-panel imperial-card">
+          <h3 style="margin-bottom:12px; color:var(--dark-jade);">Үйл ажиллагааны түүх (Audit Log)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Огноо / Цаг</th>
+                  <th>Хэрэглэгч / Эрх</th>
+                  <th>Үйлдэл</th>
+                  <th>Хүснэгт</th>
+                  <th>Дэлгэрэнгүй</th>
+                </tr>
+              </thead>
+              <tbody id="auditLogTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box">
+      <h3 style="color:var(--dark-jade); margin-bottom:10px;">Үйлдлийг баталгаажуулна уу</h3>
+      <p id="confirmModalText" style="font-size:14px; margin-bottom:20px;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn btn-outline" onclick="closeConfirmModal(false)">Болих</button>
+        <button class="btn btn-danger" id="confirmModalOkBtn">Баталгаажуулах</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <footer class="footer-note">
+    <div><strong>ТИАНШИ ЭЗЭНТ ГҮРЭН — БҮРТГЭЛИЙН ЯАМ</strong> · 天时帝国 · 户籍部</div>
+    <div style="margin-top:4px;">Засаг захиргаа: Юаньюань муж · Гуанжоу муж · Цзинь’Хуай хот · Ханьжоу хот (Нийслэл)</div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. SUPABASE CONFIGURATION (ONLY PUBLIC URL & ANON/PUBLISHABLE KEY)
+    // =========================================================================
+    const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+
+    const isSupabaseConfigured =
+      SUPABASE_URL.startsWith("https://") &&
+      !SUPABASE_URL.includes("YOUR_PROJECT_REF") &&
+      SUPABASE_ANON_KEY.length > 20 &&
+      !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_");
+
+    const sbClient = isSupabaseConfigured
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+          realtime: { params: { eventsPerSecond: 10 } }
+        })
+      : null;
+
+    // Official Mongolian Positions & Salaries (Exact preservation)
+    let POSITIONS_CATALOG = {"I АНГИЛАЛ — ЦОЛТ ЭРХМҮҮД": [["Тэргүүн Сайд", 20000], ["Тэргүүн Тайж", 19800], ["Тэргүүн Ван", 19600], ["Тэргүүн Гүн", 19400], ["БаоЧин Тайж", 19200], ["Циньван", 19000], ["Жюньван", 18800], ["Фенг Гүн", 18600], ["Их Жанжин", 18400], ["Дэд Сайд", 18200], ["Хурандаа", 18000], ["Генерал", 17800], ["Чин Ван", 17600], ["Фен гүнж", 17400], ["Вэнян гүнж", 17200], ["Шадар Сайд", 17100], ["ЛинЖи / Тэргүүн дээд ахайтан", 17000], ["Нийслэлийн Захирагч", 16800], ["Мужийн Амбан Захирагч", 16600], ["Мужийн Дэд Захирагч", 16400], ["Эрхэм ханхүү, гүнж", 16200], ["Эрхэм агь, гэг", 16000], ["Жиньго Гүн", 15800], ["Фөнэнь Гүн", 15600], ["ЦинЖи / Тэргүүн ахайтан", 15400], ["Зөвлөх Сайд", 15200], ["ЛиЖи / Их ахайтан", 15000], ["Бейл, Бейс", 14800], ["Баруун гарын Сайд", 14600], ["Элчин Сайд", 14400], ["Зүүн гарын Сайд", 14200], ["Түшээ Сайд", 14000], ["Сайд", 13800], ["Тайж", 13600], ["Ван", 13400], ["Гүн", 13200], ["Ханхүү, гүнж", 13000], ["ЦиЖи / Дэд ахайтан", 12800], ["Агь гэгүүд", 12600], ["Зы агь, гэг", 12400], ["Зэнь гүнж, гэг", 12200], ["ГүйЖи / Эрхэм ахайтан", 12000], ["Цижүнь ноён", 11800], ["ЛянЖи / Журамт ахайтан", 11600], ["Жүнь Фужэнь / Хошууны хатагтай", 11500], ["Фүжүнь ноён", 11400], ["ШүЖи / Хүндэт ахайтан", 11200], ["ЗэньЖи / Зохист ахайтан", 10900], ["ШиаоЖи / Бага ахайтан", 10600], ["РүйЖи", 10300], ["ЖинЖи / Ахайтан", 10000]], "II АНГИЛАЛ — ХОРИОТОЙ ХОТ": [["Хуанхоу", 20000], ["Хуангүйфэй", 19500], ["ГүйРень", 19300], ["ЛянРень", 19000], ["ШүРень", 18700], ["ШиаРень", 18400], ["Ю’Фей", 18100], ["Гүйфэй", 17800], ["Шүфэй", 17500], ["Дөфэй", 17200], ["Шяньфэй", 16900], ["Фэй", 15000], ["Пинь", 14800], ["Гүйпинь", 14600], ["Гүйрэнь", 14400], ["Чанзай", 14200], ["ЧэньЖи", 12500], ["Да’Ин", 12000]], "III АНГИЛАЛ — ДОТООД ОРДОН": [["Хариуцагч ахайтан", 14000], ["Эзэн хааны даамал", 13200], ["Эзэн хааны торгон цэрэг", 13000], ["Хунтайжийн даамал", 12700], ["Хунтайжийн шивэгчин", 12400], ["Тэргүүн тогооч", 12000], ["Тогооч", 11700], ["Мөмө", 11500], ["Торгон цэрэг", 11200], ["Ахлах шивэгчин", 11000], ["Шивэгчин", 10500], ["Хатгамалчин", 10000]], "IV АНГИЛАЛ — ЕРӨНХИЙ ЗАХИРГАА": [["Засан захирагч", 16900], ["Дэд засан захирагч", 15200]], "IV АНГИЛАЛ — ШҮҮХ ЯАМ": [["Тэргүүн", 19100], ["Дэд тэргүүн", 18150], ["Шүүгч", 16100], ["Ажилтан", 15500]], "IV АНГИЛАЛ — САНГИЙН ЯАМ": [["Тэргүүн", 13650], ["Дэд тэргүүн", 12700], ["Хянагч", 9000], ["Нягтлан", 8500]], "IV АНГИЛАЛ — БҮРТГЭЛИЙН ЯАМ": [["Тэргүүн", 13650], ["Дэд тэргүүн", 12700], ["Дүр зохицуулагч", 12000], ["Ахлах бичээч", 12000], ["Дэд бичээч", 12000], ["Бичээч", 8500], ["Хэсгийн ахлагч", 8000], ["Бүртгэгч", 7700], ["Архивч", 7500]], "IV АНГИЛАЛ — ЁСЛОЛЫН ЯАМ": [["Тэргүүн", 13650], ["Дэд тэргүүн", 12700], ["Танхимын ахлагч", 9200], ["Зохион байгуулагч", 9000], ["Эдит хариуцагч", 8700], ["Зохиолч", 8500], ["Бүжигчин", 8000], ["Дуучин", 8000], ["Жүжигчин", 8000], ["Ник бичээч", 7500]], "IV АНГИЛАЛ — БУСАД ТӨРИЙН БАЙГУУЛЛАГУУД": [["Зах хариуцагч", 12700], ["Ажил олгогч", 12550]], "IV АНГИЛАЛ — ӨРТӨӨ": [["Өртөөний хилийн захирагч", 15000], ["Цэрэг", 10600], ["Хөтөч", 10000]], "IV АНГИЛАЛ — МУЗЕЙ": [["Тэргүүн", 12000], ["Дэд тэргүүн", 11000], ["Ахлах хөтөч", 8500], ["Хөтөч", 8000], ["Эдитчин", 7700], ["Зохион байгуулагч", 7500], ["Ник бичээч", 7500]], "IV АНГИЛАЛ — ФҮШЕ ӨРГӨӨ": [["Тэргүүн", 13600], ["Дэд тэргүүн", 12600], ["Их багш", 9200], ["Ахлах асрагч", 8700], ["Багш", 8500], ["Асрагч", 8000], ["Хянагч", 7800], ["Эдитчин", 7500]], "IV АНГИЛАЛ — ОТЧИЙН ӨРГӨӨ": [["Тэргүүн оточ", 13600], ["Дэд оточ", 12600], ["Оточ", 8500]], "IV АНГИЛАЛ — ЭДИТНИЙ СУРГУУЛЬ": [["Тэргүүн", 13600], ["Дэд тэргүүн", 12600], ["Багш", 8600], ["Туслах багш", 8000], ["Ник бичээч", 7500]], "V АНГИЛАЛ — БУСАД": [["Овгийн тэргүүн", 6600], ["Ажилгүй иргэд", 3500], ["Хүүхдүүд", 5000]]};
+
+    // Live application state hydrated from Supabase PostgreSQL
+    const state = {
+      currentPage: "home",
+      user: null,
+      role: "visitor", // 'visitor' | 'clan_leader' | 'admin'
+      clans: [],
+      citizens: [],
+      children: [],
+      monthlyReports: [],
+      edicts: [],
+      announcements: [],
+      blogPosts: [],
+      archiveRecords: [],
+      auditLogs: [],
+      selectedClanId: null,
+      charts: {}
+    };
+
+    // =========================================================================
+    // 2. UI HELPERS, PETALS, TOASTS & CONFIRMATION MODAL
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const stack = document.getElementById("toastStack");
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        setTimeout(() => el.remove(), 250);
+      }, 4200);
+    }
+
+    function toggleMobileNav() {
+      document.getElementById("mainNav").classList.toggle("open");
+    }
+
+    function navigateTo(pageId) {
+      state.currentPage = pageId;
+      document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
+      });
+      document.getElementById("mainNav").classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (pageId === "census" || pageId === "monthly-report") {
+        refreshAllAnalytics();
+      } else if (pageId === "clan-profile") {
+        renderClanProfileView();
+      } else if (pageId === "leader-dashboard") {
+        refreshLeaderWorkspace();
+      } else if (pageId === "admin-dashboard") {
+        refreshAdminWorkspace();
+      }
+    }
+
+    let confirmResolver = null;
+    function openConfirmModal(message) {
+      return new Promise(resolve => {
+        confirmResolver = resolve;
+        document.getElementById("confirmModalText").textContent = message;
+        document.getElementById("confirmModal").classList.add("open");
+      });
+    }
+
+    function closeConfirmModal(accepted) {
+      document.getElementById("confirmModal").classList.remove("open");
+      if (confirmResolver) {
+        confirmResolver(accepted);
+        confirmResolver = null;
+      }
+    }
+
+    document.getElementById("confirmModalOkBtn").addEventListener("click", () => closeConfirmModal(true));
+
+    function spawnPetals() {
+      const container = document.getElementById("petalContainer");
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.animationDuration = `${10 + Math.random() * 12}s`;
+        p.style.animationDelay = `${Math.random() * 10}s`;
+        container.appendChild(p);
+      }
+    }
+
+    // =========================================================================
+    // 3. SEASONAL CALENDAR ENGINE (1-15 & 16-31 CYCLE ACROSS 12 MONTHS)
+    // =========================================================================
+    function getImperialSeason(month, day) {
+      const isFirstHalf = day <= 15;
+      if (isFirstHalf) {
+        return {
+          name: "Хавар",
+          en: "Spring",
+          period: `${month}-р сарын 1–15`,
+          scenery: "Чавганы цэцэг, ягаан цэцэгс, ногоон хулс."
+        };
+      }
+      // Second half: odd months -> Зун (Summer), even months -> Өвөл (Winter) per specification table
+      if (month % 2 === 1) {
+        return {
+          name: "Зун",
+          en: "Summer",
+          period: `${month}-р сарын 16–сүүлийн өдөр`,
+          scenery: "Бадамлянхуа цэцгийн цөөрөм, ногоон уулс, хүрхрээ."
+        };
+      } else {
+        return {
+          name: "Өвөл",
+          en: "Winter",
+          period: `${month}-р сарын 16–сүүлийн өдөр`,
+          scenery: "Цасаар хучигдсан уулс, мөстсөн гол мөрөн, цагаан цэцэгс."
+        };
+      }
+    }
+
+    function renderSeasonalPanels() {
+      const now = new Date();
+      const curMonth = now.getMonth() + 1;
+      const curDay = now.getDate();
+      const currentSeason = getImperialSeason(curMonth, curDay);
+
+      document.getElementById("homeSeasonTitle").textContent =
+        `Өнөөгийн улирал: ${(currentSeason.name).toUpperCase()} — ${currentSeason.en}`;
+      document.getElementById("homeSeasonDesc").textContent = currentSeason.scenery;
+      document.getElementById("homeSeasonCycle").textContent =
+        `Эзэнт гүрний хуанли · ${curMonth}-р сарын ${curDay}-ны өдөр (${currentSeason.period})`;
+
+      document.getElementById("calendarMonthPicker").value = String(curMonth);
+      renderSeasonalCalendar();
+    }
+
+    function renderSeasonalCalendar() {
+      const m = parseInt(document.getElementById("calendarMonthPicker").value || "1", 10);
+      const s1 = getImperialSeason(m, 1);
+      const s2 = getImperialSeason(m, 20);
+      document.getElementById("calendarActiveBanner").innerHTML = `
+        <span class="badge badge-jade">${m}-Р САРЫН УЛИРЛЫН МЭДЭЭ</span>
+        <h3 style="margin:8px 0 6px; color:var(--dark-jade);">${m}-р сар: 1–15 өдөр «${s1.name}» · 16-с сүүлийн өдөр «${s2.name}»</h3>
+        <p style="font-size:13.5px;"><strong>1–15 (${s1.name}):</strong> ${s1.scenery}</p>
+        <p style="font-size:13.5px;"><strong>16+ (${s2.name}):</strong> ${s2.scenery}</p>
+      `;
+
+      const tbody = document.getElementById("seasonCycleTbody");
+      let rows = "";
+      for (let month = 1; month <= 12; month++) {
+        const a = getImperialSeason(month, 5);
+        const b = getImperialSeason(month, 20);
+        rows += `
+          <tr>
+            <td><strong>${month}-р сар</strong></td>
+            <td><span class="badge">${a.name}</span> — ${a.scenery}</td>
+            <td><span class="badge badge-jade">${b.name}</span> — ${b.scenery}</td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = rows;
+    }
+
+    // =========================================================================
+    // 4. POSITION & SALARY CATALOG HELPERS (1 TO 3 POSITIONS PER CITIZEN)
+    // =========================================================================
+    function populatePositionSelects(filterText = "", targetSelectId = null) {
+      const allOptions = [];
+      for (const [cat, list] of Object.entries(POSITIONS_CATALOG)) {
+        for (const [title, salary] of list) {
+          const label = `${title} (${Number(salary).toLocaleString()}) — ${cat}`;
+          if (!filterText || label.toLowerCase().includes(filterText.toLowerCase())) {
+            allOptions.push({ title, salary, label });
+          }
+        }
+      }
+      const selects = targetSelectId
+        ? [document.getElementById(targetSelectId)]
+        : Array.from(document.querySelectorAll(".pos-select"));
+
+      selects.forEach((sel, idx) => {
+        const prevVal = sel.value;
+        const emptyLabel = idx === 0 ? "— 1-р албан тушаал сонгох —" : "— Сонголтгүй —";
+        sel.innerHTML = `<option value="">${emptyLabel}</option>` + allOptions.map(o =>
+          `<option value="${encodeURIComponent(JSON.stringify({ title: o.title, salary: o.salary }))}">${o.label}</option>`
+        ).join("");
+        if (prevVal) sel.value = prevVal;
+      });
+    }
+
+    function filterPositionSelect(inputEl, selectId) {
+      populatePositionSelects(inputEl.value, selectId);
+    }
+
+    function togglePositionSlots() {
+      const status = document.getElementById("citEmploymentStatus").value;
+      const box = document.getElementById("positionSlotsContainer");
+      if (status === "Ажилгүй") {
+        box.style.opacity = "0.65";
+        document.getElementById("citCalculatedSalaryNote").textContent =
+          "Ажилгүй иргэний сарын тэтгэмж: 3,500 (Автоматаар тооцогдоно)";
+      } else {
+        box.style.opacity = "1";
+        updateCalculatedSalaryPreview();
+      }
+    }
+
+    function getSelectedPositionsFromForm() {
+      const status = document.getElementById("citEmploymentStatus").value;
+      if (status === "Ажилгүй") {
+        return [{ title: "Ажилгүй иргэд", salary: 3500 }];
+      }
+      const ids = ["posSelect1", "posSelect2", "posSelect3"];
+      const chosen = [];
+      for (const id of ids) {
+        const raw = document.getElementById(id).value;
+        if (raw) {
+          chosen.push(JSON.parse(decodeURIComponent(raw)));
+        }
+      }
+      return chosen;
+    }
+
+    function updateCalculatedSalaryPreview() {
+      const posList = getSelectedPositionsFromForm();
+      const total = posList.reduce((acc, p) => acc + Number(p.salary || 0), 0);
+      const note = document.getElementById("citCalculatedSalaryNote");
+      if (note) {
+        note.textContent = posList.length
+          ? `Сонгогдсон албан тушаал (${posList.length}/3): ${posList.map(p => p.title).join(", ")} · Нийт сарын цалин: ${total.toLocaleString()}`
+          : "Дор хаяж 1 албан тушаал сонгоно уу.";
+      }
+    }
+
+    function renderSalaryDatabase() {
+      const q = (document.getElementById("salarySearchInput").value || "").toLowerCase();
+      const container = document.getElementById("salaryCategoriesContainer");
+      let html = "";
+      for (const [category, rows] of Object.entries(POSITIONS_CATALOG)) {
+        const filtered = rows.filter(([title]) =>
+          !q || title.toLowerCase().includes(q) || category.toLowerCase().includes(q)
+        );
+        if (!filtered.length) continue;
+        html += `
+          <div style="margin-bottom:20px;">
+            <h3 style="color:var(--dark-jade); margin-bottom:10px; font-size:17px;">${category}</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>№</th><th>Албан тушаал</th><th>Цалин</th></tr>
+                </thead>
+                <tbody>
+                  ${filtered.map(([title, sal], idx) => `
+                    <tr>
+                      <td>${idx + 1}</td>
+                      <td><strong>${title}</strong></td>
+                      <td>${Number(sal).toLocaleString()}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html || "<p>Хайлтад тохирох албан тушаал олдсонгүй.</p>";
+
+      // Also populate admin salary dropdown
+      const admSel = document.getElementById("admSalaryPositionSelect");
+      if (admSel) {
+        const flat = [];
+        for (const [cat, rows] of Object.entries(POSITIONS_CATALOG)) {
+          rows.forEach(([title, sal]) => flat.push({ title, sal, cat }));
+        }
+        admSel.innerHTML = flat.map(x => `<option value="${x.title}">${x.title} (Одоогийн: ${Number(x.sal).toLocaleString()})</option>`).join("");
+      }
+    }
+
+    // =========================================================================
+    // 5. GMAIL-ONLY VALIDATION & SUPABASE DATA FETCHING
+    // =========================================================================
+    function isValidGmail(email) {
+      const clean = (email || "").trim().toLowerCase();
+      return /^[a-z0-9._%+-]+@gmail\.com$/.test(clean);
+    }
+
+    async function loadAllDatabaseData() {
+      if (!isSupabaseConfigured || !sbClient) {
+        updateRealtimeIndicator(false);
+        renderAllViews();
+        return;
+      }
+
+      try {
+        const [
+          clansRes, citizensRes, childrenRes, reportsRes,
+          edictsRes, annRes, blogRes, archRes, auditRes, posRes
+        ] = await Promise.all([
+          sbClient.from("clans").select("*").order("created_at", { ascending: false }),
+          sbClient.from("citizens").select("*, citizen_positions(*)").eq("is_active", true).order("created_at", { ascending: false }),
+          sbClient.from("children").select("*").eq("is_active", true).order("created_at", { ascending: false }),
+          sbClient.from("monthly_census_reports").select("*").order("report_year", { ascending: false }).order("report_month", { ascending: false }),
+          sbClient.from("imperial_edicts").select("*").order("created_at", { ascending: false }),
+          sbClient.from("announcements").select("*").order("created_at", { ascending: false }),
+          sbClient.from("blog_posts").select("*").order("created_at", { ascending: false }),
+          sbClient.from("historical_archive").select("*").order("archived_at", { ascending: false }),
+          sbClient.from("audit_logs").select("*").order("created_at", { ascending: false }).limit(100),
+          sbClient.from("positions_catalog").select("*")
+        ]);
+
+        if (!clansRes.error) state.clans = clansRes.data || [];
+        if (!citizensRes.error) state.citizens = citizensRes.data || [];
+        if (!childrenRes.error) state.children = childrenRes.data || [];
+        if (!reportsRes.error) state.monthlyReports = reportsRes.data || [];
+        if (!edictsRes.error) state.edicts = edictsRes.data || [];
+        if (!annRes.error) state.announcements = annRes.data || [];
+        if (!blogRes.error) state.blogPosts = blogRes.data || [];
+        if (!archRes.error) state.archiveRecords = archRes.data || [];
+        if (!auditRes.error) state.auditLogs = auditRes.data || [];
+
+        if (!posRes.error && posRes.data && posRes.data.length) {
+          const rebuilt = {};
+          for (const row of posRes.data) {
+            if (!rebuilt[row.category]) rebuilt[row.category] = [];
+            rebuilt[row.category].push([row.title, Number(row.salary)]);
+          }
+          POSITIONS_CATALOG = rebuilt;
+        }
+
+        await syncAuthSession();
+        updateRealtimeIndicator(true);
+        renderAllViews();
+      } catch (err) {
+        console.error(err);
+        updateRealtimeIndicator(false);
+        showToast("Мэдээллийн сантай холбогдоход алдаа гарлаа.", "error");
+      }
+    }
+
+    async function syncAuthSession() {
+      if (!sbClient) return;
+      const { data: { session } } = await sbClient.auth.getSession();
+      state.user = session ? session.user : null;
+      if (!state.user) {
+        state.role = "visitor";
+        return;
+      }
+      const { data: profile } = await sbClient
+        .from("user_roles")
+        .select("*")
+        .eq("user_id", state.user.id)
+        .maybeSingle();
+
+      if (profile && profile.role === "admin") {
+        state.role = "admin";
+        if (profile.must_change_password) {
+          document.getElementById("forcePasswordChangeBox").style.display = "block";
+          navigateTo("admin-login");
+        }
+      } else {
+        const ownedClan = state.clans.find(c => c.leader_user_id === state.user.id || (c.leader_email || "").toLowerCase() === (state.user.email || "").toLowerCase());
+        if (ownedClan) {
+          state.role = "clan_leader";
+        } else {
+          state.role = "visitor";
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. REALTIME SUBSCRIPTIONS & AUTOMATIC RECONNECTION
+    // =========================================================================
+    function updateRealtimeIndicator(connected) {
+      const dot = document.getElementById("realtimeDot");
+      const label = document.getElementById("realtimeLabel");
+      if (connected) {
+        dot.classList.remove("offline");
+        label.textContent = "Realtime Идэвхтэй";
+      } else {
+        dot.classList.add("offline");
+        label.textContent = isSupabaseConfigured ? "Дахин холбогдож байна..." : "Тохиргоо хүлээгдэж буй";
+      }
+    }
+
+    function setupRealtimeChannel() {
+      if (!isSupabaseConfigured || !sbClient) return;
+      const channel = sbClient.channel("tianshi-imperial-realtime")
+        .on("postgres_changes", { event: "*", schema: "public" }, async (payload) => {
+          await loadAllDatabaseData();
+          showToast(`Мэдээллийн сан шинэчлэгдлээ (${payload.table || "өөрчлөлт"}).`, "success");
+        })
+        .subscribe((status) => {
+          if (status === "SUBSCRIBED") {
+            updateRealtimeIndicator(true);
+          } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+            updateRealtimeIndicator(false);
+            setTimeout(() => setupRealtimeChannel(), 4000);
+          }
+        });
+
+      window.addEventListener("online", () => {
+        loadAllDatabaseData();
+        setupRealtimeChannel();
+      });
+    }
+
+    // =========================================================================
+    // 7. GMAIL-ONLY CLAN REGISTRATION & LEADER DASHBOARD ACTIONS
+    // =========================================================================
+    async function handleCreateClan(event) {
+      event.preventDefault();
+      if (!isSupabaseConfigured || !sbClient) {
+        showToast("Supabase тохиргоо (SUPABASE_URL, SUPABASE_ANON_KEY) хийгдээгүй байна.", "error");
+        return;
+      }
+
+      const clanName = document.getElementById("clanNameInput").value.trim();
+      const email = document.getElementById("clanEmailInput").value.trim().toLowerCase();
+      const password = document.getElementById("clanPasswordInput").value;
+      const passwordConfirm = document.getElementById("clanPasswordConfirmInput").value;
+      const motto = document.getElementById("clanMottoInput").value.trim();
+      const logoFile = document.getElementById("clanLogoInput").files[0];
+      const leaderName = document.getElementById("clanLeaderNameInput").value.trim();
+      const province = document.getElementById("clanProvinceInput").value;
+      const city = document.getElementById("clanCityInput").value;
+      const intro = document.getElementById("clanIntroInput").value.trim();
+
+      if (!isValidGmail(email)) {
+        showToast("Зөвхөн @gmail.com домэйнтэй баталгаажсан Gmail хаяг оруулна уу.", "error");
+        return;
+      }
+      if (password.length < 6) {
+        showToast("Нууц үг дор хаяж 6 тэмдэгттэй байх ёстой.", "error");
+        return;
+      }
+      if (password !== passwordConfirm) {
+        showToast("Нууц үг баталгаажуулалт таарахгүй байна.", "error");
+        return;
+      }
+      if (!logoFile) {
+        showToast("Овгийн лого зургийг заавал байршуулна уу.", "error");
+        return;
+      }
+      if (state.clans.some(c => (c.name || "").trim().toLowerCase() === clanName.toLowerCase())) {
+        showToast("Ижил нэртэй овог аль хэдийн бүртгэгдсэн байна.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("createClanSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Баталгаажуулах имэйл илгээж байна...";
+
+      try {
+        // 1. Sign up with Supabase Auth (email verification required)
+        const { data: authData, error: signUpErr } = await sbClient.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: window.location.href,
+            data: { clan_name: clanName, leader_name: leaderName }
+          }
+        });
+        if (signUpErr) throw signUpErr;
+
+        // 2. Upload Clan Logo to Supabase Storage bucket 'clan-logos'
+        const fileExt = logoFile.name.split(".").pop() || "png";
+        const filePath = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${fileExt}`;
+        const { error: upErr } = await sbClient.storage.from("clan-logos").upload(filePath, logoFile, { upsert: false });
+        if (upErr) throw upErr;
+        const { data: pubUrl } = sbClient.storage.from("clan-logos").getPublicUrl(filePath);
+
+        // 3. Insert clan record (pending verification until email confirmed & authenticated)
+        const { error: insErr } = await sbClient.from("clans").insert({
+          name: clanName,
+          leader_email: email,
+          leader_user_id: authData.user ? authData.user.id : null,
+          leader_name: leaderName,
+          motto,
+          introduction: intro,
+          province,
+          city,
+          logo_url: pubUrl.publicUrl,
+          is_verified: false
+        });
+        if (insErr) throw insErr;
+
+        await writeAuditLog("CREATE_CLAN_PENDING_VERIFY", "clans", `${clanName} (${email})`);
+        document.getElementById("createClanForm").reset();
+        showToast("Баталгаажуулах имэйл таны Gmail хаяг руу илгээгдлээ. Имэйлээ баталгаажуулсны дараа нэвтэрч овгийн самбарт хандана уу.", "success");
+      } catch (err) {
+        showToast(err.message || "Овог бүртгэхэд алдаа гарлаа.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Баталгаажуулах имэйл илгээж овог бүртгэх";
+      }
+    }
+
+    async function handleLeaderLogin(event) {
+      event.preventDefault();
+      if (!isSupabaseConfigured || !sbClient) {
+        showToast("Supabase тохиргоо хийгдээгүй байна.", "error");
+        return;
+      }
+      const email = document.getElementById("leaderLoginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("leaderLoginPassword").value;
+
+      if (!isValidGmail(email)) {
+        showToast("Зөвхөн @gmail.com хаяг ашиглана уу.", "error");
+        return;
+      }
+
+      const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        showToast("Нэвтрэхэд алдаа гарлаа: Имэйл баталгаажсан эсэх болон нууц үгээ шалгана уу.", "error");
+        return;
+      }
+      if (!data.user.email_confirmed_at) {
+        await sbClient.auth.signOut();
+        showToast("Таны Gmail хаяг хараахан баталгаажаагүй байна. Имэйл хайрцгаа шалгана уу.", "error");
+        return;
+      }
+
+      await sbClient.from("clans").update({ is_verified: true, leader_user_id: data.user.id }).eq("leader_email", email);
+      await loadAllDatabaseData();
+      showToast("Овгийн тэргүүний эрхээр амжилттай нэвтэрлээ.", "success");
+    }
+
+    async function handlePasswordResetPrompt() {
+      if (!isSupabaseConfigured || !sbClient) {
+        showToast("Supabase тохиргоо хийгдээгүй байна.", "error");
+        return;
+      }
+      const email = prompt("Баталгаажсан @gmail.com хаягаа оруулна уу:");
+      if (!email) return;
+      if (!isValidGmail(email)) {
+        showToast("Зөвхөн @gmail.com хаяг оруулна уу.", "error");
+        return;
+      }
+      const { error } = await sbClient.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+        redirectTo: window.location.href
+      });
+      if (error) showToast(error.message, "error");
+      else showToast("Нууц үг сэргээх холбоос таны Gmail хаяг руу илгээгдлээ.", "success");
+    }
+
+    async function handleLogout() {
+      if (sbClient) await sbClient.auth.signOut();
+      state.user = null;
+      state.role = "visitor";
+      await loadAllDatabaseData();
+      showToast("Системээс гарлаа.", "info");
+    }
+
+    function getCurrentLeaderClan() {
+      if (!state.user) return null;
+      return state.clans.find(
+        c => c.leader_user_id === state.user.id ||
+        (c.leader_email || "").toLowerCase() === (state.user.email || "").toLowerCase()
+      ) || null;
+    }
+
+    function refreshLeaderWorkspace() {
+      const clan = getCurrentLeaderClan();
+      const authBox = document.getElementById("leaderAuthBox");
+      const workspace = document.getElementById("leaderWorkspace");
+      if (!state.user || !clan) {
+        authBox.style.display = "block";
+        workspace.style.display = "none";
+        return;
+      }
+      authBox.style.display = "none";
+      workspace.style.display = "block";
+
+      const members = state.citizens.filter(c => c.clan_id === clan.id);
+      const kids = state.children.filter(ch => ch.clan_id === clan.id);
+      document.getElementById("ldClanHeading").textContent = `${clan.name} — Тэргүүн: ${clan.leader_name}`;
+      document.getElementById("ldClanStatsLine").textContent =
+        `Байршил: ${clan.province} · ${clan.city} | Гишүүд: ${members.length} | Хүүхэд: ${kids.length}`;
+
+      document.getElementById("ldLeaderName").value = clan.leader_name || "";
+      document.getElementById("ldMotto").value = clan.motto || "";
+      document.getElementById("ldProvince").value = clan.province || "Юаньюань муж";
+      document.getElementById("ldCity").value = clan.city || "Цзинь’Хуай хот";
+      document.getElementById("ldIntro").value = clan.introduction || "";
+
+      renderLeaderTables(clan.id);
+    }
+
+    function switchLeaderTab(tabId, btn) {
+      document.querySelectorAll("#leaderWorkspace .sub-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    async function handleUpdateClanProfile(event) {
+      event.preventDefault();
+      const clan = getCurrentLeaderClan();
+      if (!clan || !sbClient) return;
+
+      let logoUrl = clan.logo_url;
+      const logoFile = document.getElementById("ldLogoFile").files[0];
+      if (logoFile) {
+        const ext = logoFile.name.split(".").pop() || "png";
+        const path = `${clan.id}_${Date.now()}.${ext}`;
+        const { error: upErr } = await sbClient.storage.from("clan-logos").upload(path, logoFile);
+        if (upErr) return showToast(upErr.message, "error");
+        logoUrl = sbClient.storage.from("clan-logos").getPublicUrl(path).data.publicUrl;
+      }
+
+      const updates = {
+        leader_name: document.getElementById("ldLeaderName").value.trim(),
+        motto: document.getElementById("ldMotto").value.trim(),
+        province: document.getElementById("ldProvince").value,
+        city: document.getElementById("ldCity").value,
+        introduction: document.getElementById("ldIntro").value.trim(),
+        logo_url: logoUrl,
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await sbClient.from("clans").update(updates).eq("id", clan.id);
+      if (error) return showToast(error.message, "error");
+      await writeAuditLog("UPDATE_CLAN_PROFILE", "clans", clan.name);
+      await loadAllDatabaseData();
+      showToast("Овгийн мэдээлэл амжилттай шинэчлэгдлээ.", "success");
+    }
+
+    // =========================================================================
+    // 8. CITIZEN & CHILD REGISTRATION (1-3 POSITIONS, SALARY HISTORY & ARCHIVE)
+    // =========================================================================
+    function syncGenderFormLabels() {
+      const g = document.getElementById("citGender").value;
+      const rankInput = document.getElementById("citClanRank");
+      if (g === "Эрэгтэй" && !rankInput.placeholder.includes("Ноён")) {
+        rankInput.placeholder = "Жишээ: Ноён / Ууган хүү";
+      } else if (g === "Эмэгтэй") {
+        rankInput.placeholder = "Жишээ: Авхай / Хатагтай";
+      }
+    }
+
+    async function handleSaveCitizen(event, actorMode = "leader") {
+      event.preventDefault();
+      if (!isSupabaseConfigured || !sbClient) {
+        showToast("Supabase тохиргоо хийгдээгүй байна.", "error");
+        return;
+      }
+      const clan = actorMode === "leader" ? getCurrentLeaderClan() : state.clans[0];
+      if (!clan) {
+        showToast("Овгийн мэдээлэл олдсонгүй.", "error");
+        return;
+      }
+
+      const fullName = document.getElementById("citFullName").value.trim();
+      const gender = document.getElementById("citGender").value;
+      const age = parseInt(document.getElementById("citAge").value, 10);
+      const clanRank = document.getElementById("citClanRank").value.trim();
+      const empStatus = document.getElementById("citEmploymentStatus").value;
+      const province = document.getElementById("citProvince").value;
+      const city = document.getElementById("citCity").value;
+      const socialUrl = document.getElementById("citSocialUrl").value.trim();
+      const positions = getSelectedPositionsFromForm();
+
+      if (empStatus === "Ажилтай" && (!positions.length || positions.length > 3)) {
+        showToast("Ажилтай иргэн 1–3 албан тушаал сонгох ёстой.", "error");
+        return;
+      }
+
+      const totalSalary = positions.reduce((s, p) => s + Number(p.salary || 0), 0);
+
+      try {
+        const { data: insertedCitizen, error: cErr } = await sbClient
+          .from("citizens")
+          .insert({
+            clan_id: clan.id,
+            full_name: fullName,
+            gender,
+            age,
+            clan_rank: clanRank,
+            employment_status: empStatus,
+            province,
+            city,
+            social_url: socialUrl || null,
+            total_salary: totalSalary,
+            is_active: true
+          })
+          .select()
+          .single();
+        if (cErr) throw cErr;
+
+        // Insert each selected position (1 to 3) as a separate linked record
+        const posRows = positions.map((p, i) => ({
+          citizen_id: insertedCitizen.id,
+          position_title: p.title,
+          salary_amount: Number(p.salary),
+          slot_order: i + 1
+        }));
+        const { error: pErr } = await sbClient.from("citizen_positions").insert(posRows);
+        if (pErr) throw pErr;
+
+        // Preserve salary history record
+        await sbClient.from("salary_history").insert({
+          citizen_id: insertedCitizen.id,
+          positions_summary: positions.map(p => `${p.title} (${p.salary})`).join(", "),
+          total_salary: totalSalary,
+          effective_date: new Date().toISOString().slice(0, 10)
+        });
+
+        await writeAuditLog("REGISTER_CITIZEN", "citizens", `${fullName} (${clan.name})`);
+        document.getElementById("leaderAddCitizenForm").reset();
+        updateCalculatedSalaryPreview();
+        await loadAllDatabaseData();
+        showToast(`${fullName} бүртгэлд амжилттай нэмэгдлээ.`, "success");
+      } catch (err) {
+        showToast(err.message || "Иргэн бүртгэхэд алдаа гарлаа.", "error");
+      }
+    }
+
+    async function handleSaveChild(event, actorMode = "leader") {
+      event.preventDefault();
+      if (!isSupabaseConfigured || !sbClient) {
+        showToast("Supabase тохиргоо хийгдээгүй байна.", "error");
+        return;
+      }
+      const clan = actorMode === "leader" ? getCurrentLeaderClan() : state.clans[0];
+      if (!clan) return;
+
+      const payload = {
+        clan_id: clan.id,
+        full_name: document.getElementById("chName").value.trim(),
+        age: parseInt(document.getElementById("chAge").value, 10),
+        father_name: document.getElementById("chFather").value.trim(),
+        mother_name: document.getElementById("chMother").value.trim(),
+        clan_rank: document.getElementById("chRank").value,
+        education: document.getElementById("chEducation").value,
+        gender: document.getElementById("chGender").value,
+        province: document.getElementById("chProvince").value,
+        city: document.getElementById("chCity").value,
+        address: document.getElementById("chAddress").value.trim() || null,
+        quarterly_allowance: 5000,
+        is_active: true
+      };
+
+      const { error } = await sbClient.from("children").insert(payload);
+      if (error) return showToast(error.message, "error");
+      await writeAuditLog("REGISTER_CHILD", "children", `${payload.full_name} (${clan.name})`);
+      document.getElementById("leaderAddChildForm").reset();
+      await loadAllDatabaseData();
+      showToast(`Хүүхэд (${payload.full_name}) бүртгэгдлээ.`, "success");
+    }
+
+    async function removeCitizenWithArchive(citizenId) {
+      const ok = await openConfirmModal("Энэ иргэнийг бүртгэлээс хасаж, түүхэн архивт шилжүүлэх үү? (Түүхэн тооллогын тайлан хадгалагдана)");
+      if (!ok || !sbClient) return;
+
+      const cit = state.citizens.find(c => c.id === citizenId);
+      if (!cit) return;
+      const clan = state.clans.find(cl => cl.id === cit.clan_id);
+      const posSummary = (cit.citizen_positions || []).map(p => `${p.position_title} (${p.salary_amount})`).join(", ");
+
+      await sbClient.from("historical_archive").insert({
+        record_type: "citizen_removed",
+        person_name: cit.full_name,
+        clan_name: clan ? clan.name : "Тодорхойгүй",
+        gender: cit.gender,
+        reason: "Бүртгэлээс хасагдсан",
+        details: posSummary || `Цалин: ${cit.total_salary}`
+      });
+
+      const { error } = await sbClient.from("citizens").update({ is_active: false }).eq("id", citizenId);
+      if (error) return showToast(error.message, "error");
+
+      await writeAuditLog("REMOVE_CITIZEN", "citizens", cit.full_name);
+      await loadAllDatabaseData();
+      showToast("Иргэн бүртгэлээс хасагдаж, түүхэн архивт хадгалагдлаа.", "success");
+    }
+
+    async function removeChildWithArchive(childId) {
+      const ok = await openConfirmModal("Энэ хүүхдийн бүртгэлийг хасаж, архивт шилжүүлэх үү?");
+      if (!ok || !sbClient) return;
+      const ch = state.children.find(x => x.id === childId);
+      if (!ch) return;
+      const clan = state.clans.find(cl => cl.id === ch.clan_id);
+
+      await sbClient.from("historical_archive").insert({
+        record_type: "child_removed",
+        person_name: ch.full_name,
+        clan_name: clan ? clan.name : "Тодорхойгүй",
+        gender: ch.gender,
+        reason: "Хүүхдийн бүртгэлээс хасагдсан",
+        details: `${ch.clan_rank} · ${ch.education} · Улирлын тэтгэмж: 5,000`
+      });
+
+      const { error } = await sbClient.from("children").update({ is_active: false }).eq("id", childId);
+      if (error) return showToast(error.message, "error");
+      await writeAuditLog("REMOVE_CHILD", "children", ch.full_name);
+      await loadAllDatabaseData();
+      showToast("Хүүхдийн бүртгэл архивт шилжлээ.", "success");
+    }
+
+    // =========================================================================
+    // 9. AUTOMATIC STATISTICS & CHARTS (NO HARDCODED COUNTS)
+    // =========================================================================
+    function computeLiveStatistics() {
+      const maleCitizens = state.citizens.filter(c => c.gender === "Эрэгтэй").length;
+      const femaleCitizens = state.citizens.filter(c => c.gender === "Эмэгтэй").length;
+      const maleKids = state.children.filter(ch => ch.gender === "Эрэгтэй").length;
+      const femaleKids = state.children.filter(ch => ch.gender === "Эмэгтэй").length;
+
+      const totalMale = maleCitizens + maleKids;
+      const totalFemale = femaleCitizens + femaleKids;
+      const totalChildren = state.children.length;
+      const totalCitizens = state.citizens.length + totalChildren;
+      const totalClans = state.clans.length;
+
+      const employedCount = state.citizens.filter(c => c.employment_status === "Ажилтай").length;
+      const unemployedCount = state.citizens.filter(c => c.employment_status === "Ажилгүй").length;
+
+      const latestReport = state.monthlyReports[0];
+      const prevReport = state.monthlyReports[1];
+      const monthlyDelta = latestReport
+        ? Number(latestReport.new_registrations || 0) - Number(latestReport.removed_citizens || 0)
+        : 0;
+
+      const locations = ["Юаньюань муж", "Гуанжоу муж", "Цзинь’Хуай хот", "Ханьжоу хот"];
+      const byLocation = {};
+      for (const loc of locations) {
+        const locClans = state.clans.filter(cl => cl.province === loc || cl.city === loc);
+        const locCit = state.citizens.filter(c => c.province === loc || c.city === loc);
+        const locKids = state.children.filter(ch => ch.province === loc || ch.city === loc);
+        byLocation[loc] = {
+          clans: locClans.length,
+          totalPop: locCit.length + locKids.length,
+          male: locCit.filter(x => x.gender === "Эрэгтэй").length + locKids.filter(x => x.gender === "Эрэгтэй").length,
+          female: locCit.filter(x => x.gender === "Эмэгтэй").length + locKids.filter(x => x.gender === "Эмэгтэй").length,
+          children: locKids.length,
+          employed: locCit.filter(x => x.employment_status === "Ажилтай").length,
+          unemployed: locCit.filter(x => x.employment_status === "Ажилгүй").length
+        };
+      }
+
+      const byClan = {};
+      for (const cl of state.clans) {
+        const cCount = state.citizens.filter(c => c.clan_id === cl.id).length;
+        const kCount = state.children.filter(ch => ch.clan_id === cl.id).length;
+        byClan[cl.name] = cCount + kCount;
+      }
+
+      const byPosition = {};
+      for (const cit of state.citizens) {
+        const plist = cit.citizen_positions && cit.citizen_positions.length
+          ? cit.citizen_positions.map(p => p.position_title)
+          : [cit.employment_status];
+        for (const title of plist) {
+          byPosition[title] = (byPosition[title] || 0) + 1;
+        }
+      }
+
+      return {
+        totalCitizens,
+        totalMale,
+        totalFemale,
+        totalChildren,
+        totalClans,
+        employedCount,
+        unemployedCount,
+        monthlyDelta,
+        latestReport,
+        prevReport,
+        byLocation,
+        byClan,
+        byPosition
+      };
+    }
+
+    function refreshAllAnalytics() {
+      const stats = computeLiveStatistics();
+
+      // Home stats
+      document.getElementById("homeTotalCitizens").textContent = stats.totalCitizens.toLocaleString();
+      document.getElementById("homeTotalClans").textContent = stats.totalClans.toLocaleString();
+      document.getElementById("homeTotalChildren").textContent = stats.totalChildren.toLocaleString();
+      document.getElementById("homeActiveOfficials").textContent = stats.employedCount.toLocaleString();
+      document.getElementById("homeMonthlyDelta").textContent =
+        (stats.monthlyDelta >= 0 ? "+" : "") + stats.monthlyDelta.toLocaleString();
+
+      // Home administrative structure stats
+      const yy = stats.byLocation["Юаньюань муж"];
+      const gz = stats.byLocation["Гуанжоу муж"];
+      const jh = stats.byLocation["Цзинь’Хуай хот"];
+      const hz = stats.byLocation["Ханьжоу хот"];
+      document.getElementById("adminStatYuanYuan").textContent = `Овог: ${yy.clans} · Хүн ам: ${yy.totalPop}`;
+      document.getElementById("adminStatGuangzhou").textContent = `Овог: ${gz.clans} · Хүн ам: ${gz.totalPop}`;
+      document.getElementById("adminStatJinHuai").textContent = `Овог: ${jh.clans} · Хүн ам: ${jh.totalPop}`;
+      document.getElementById("adminStatHangzhou").textContent = `Овог: ${hz.clans} · Хүн ам: ${hz.totalPop}`;
+
+      // Census page cards
+      document.getElementById("cStatTotal").textContent = stats.totalCitizens.toLocaleString();
+      document.getElementById("cStatNew").textContent = stats.latestReport ? Number(stats.latestReport.new_registrations || 0).toLocaleString() : "0";
+      document.getElementById("cStatRemoved").textContent = stats.latestReport ? Number(stats.latestReport.removed_citizens || 0).toLocaleString() : "0";
+      document.getElementById("cStatDelta").textContent = (stats.monthlyDelta >= 0 ? "+" : "") + stats.monthlyDelta.toLocaleString();
+      document.getElementById("cStatMale").textContent = stats.totalMale.toLocaleString();
+      document.getElementById("cStatFemale").textContent = stats.totalFemale.toLocaleString();
+      document.getElementById("cStatEmp").textContent = `${stats.employedCount} / ${stats.unemployedCount}`;
+      document.getElementById("cStatChildren").textContent = stats.totalChildren.toLocaleString();
+
+      // Monthly report cards & tables
+      document.getElementById("repCurrentMonthCount").textContent = stats.latestReport ? Number(stats.latestReport.total_population || 0).toLocaleString() : stats.totalCitizens.toLocaleString();
+      document.getElementById("repPrevMonthCount").textContent = stats.prevReport ? Number(stats.prevReport.total_population || 0).toLocaleString() : "0";
+      document.getElementById("repYearTotalCount").textContent = stats.totalCitizens.toLocaleString();
+
+      document.getElementById("publishedReportsTbody").innerHTML = state.monthlyReports.length
+        ? state.monthlyReports.map(r => `
+            <tr>
+              <td><strong>${r.report_year}-${String(r.report_month).padStart(2, "0")}</strong></td>
+              <td>${r.total_population}</td>
+              <td>${r.male_count}</td>
+              <td>${r.female_count}</td>
+              <td>${r.children_count}</td>
+              <td>${r.employed_count}</td>
+              <td>${r.unemployed_count}</td>
+              <td>${r.notes || ""}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="8" style="text-align:center;">Нийтлэгдсэн тайлан одоогоор байхгүй байна.</td></tr>`;
+
+      document.getElementById("regionBreakdownTbody").innerHTML = Object.entries(stats.byLocation).map(([loc, d]) => `
+        <tr>
+          <td><strong>${loc}</strong></td>
+          <td>${d.clans}</td>
+          <td>${d.totalPop}</td>
+          <td>${d.male}</td>
+          <td>${d.female}</td>
+          <td>${d.children}</td>
+          <td>${d.employed}</td>
+          <td>${d.unemployed}</td>
+        </tr>
+      `).join("");
+
+      renderCharts(stats);
+    }
+
+    function renderCharts(stats) {
+      const destroyIfExists = (key) => {
+        if (state.charts[key]) {
+          state.charts[key].destroy();
+        }
+      };
+
+      // 1. Gender Pie
+      destroyIfExists("gender");
+      state.charts.gender = new Chart(document.getElementById("chartGenderPie"), {
+        type: "doughnut",
+        data: {
+          labels: ["Эрэгтэй", "Эмэгтэй"],
+          datasets: [{ data: [stats.totalMale, stats.totalFemale], backgroundColor: ["#398F9C", "#F5A6C4"] }]
+        }
+      });
+
+      // 2. Employment Bar
+      destroyIfExists("emp");
+      state.charts.emp = new Chart(document.getElementById("chartEmploymentBar"), {
+        type: "bar",
+        data: {
+          labels: ["Ажилтай", "Ажилгүй", "Хүүхэд"],
+          datasets: [{ label: "Тоо", data: [stats.employedCount, stats.unemployedCount, stats.totalChildren], backgroundColor: ["#285E59", "#E98EAD", "#A9E2DC"] }]
+        }
+      });
+
+      // 3. Growth Line (from monthly reports or current snapshot)
+      destroyIfExists("growth");
+      const labels12 = ["1-р сар","2-р сар","3-р сар","4-р сар","5-р сар","6-р сар","7-р сар","8-р сар","9-р сар","10-р сар","11-р сар","12-р сар"];
+      const growthSeries = labels12.map((_, idx) => {
+        const found = state.monthlyReports.find(r => Number(r.report_month) === idx + 1);
+        return found ? Number(found.total_population) : null;
+      });
+      const selectedM = parseInt(document.getElementById("censusMonthSelect")?.value || "12", 10);
+      if (growthSeries[selectedM - 1] === null) {
+        growthSeries[selectedM - 1] = stats.totalCitizens;
+      }
+      state.charts.growth = new Chart(document.getElementById("chartGrowthLine"), {
+        type: "line",
+        data: {
+          labels: labels12,
+          datasets: [{ label: "Хүн ам", data: growthSeries, borderColor: "#398F9C", backgroundColor: "rgba(245,166,196,0.3)", tension: 0.3, fill: true }]
+        }
+      });
+
+      // 4. Region Bar
+      destroyIfExists("region");
+      const locKeys = Object.keys(stats.byLocation);
+      state.charts.region = new Chart(document.getElementById("chartRegionBar"), {
+        type: "bar",
+        data: {
+          labels: locKeys,
+          datasets: [{ label: "Хүн ам", data: locKeys.map(k => stats.byLocation[k].totalPop), backgroundColor: "#398F9C" }]
+        }
+      });
+
+      // 5. Clan Bar
+      destroyIfExists("clan");
+      const clanKeys = Object.keys(stats.byClan);
+      state.charts.clan = new Chart(document.getElementById("chartClanBar"), {
+        type: "bar",
+        data: {
+          labels: clanKeys,
+          datasets: [{ label: "Гишүүд ба хүүхэд", data: clanKeys.map(k => stats.byClan[k]), backgroundColor: "#E98EAD" }]
+        }
+      });
+
+      // 6. Position Bar
+      destroyIfExists("pos");
+      const posKeys = Object.keys(stats.byPosition).slice(0, 10);
+      state.charts.pos = new Chart(document.getElementById("chartPositionBar"), {
+        type: "bar",
+        data: {
+          labels: posKeys,
+          datasets: [{ label: "Хүн", data: posKeys.map(k => stats.byPosition[k]), backgroundColor: "#285E59" }]
+        }
+      });
+
+      // 7. Monthly Trend Bar
+      destroyIfExists("monthlyTrend");
+      state.charts.monthlyTrend = new Chart(document.getElementById("chartMonthlyTrend"), {
+        type: "bar",
+        data: {
+          labels: labels12,
+          datasets: [{ label: "Тайлант сарын хүн ам", data: growthSeries, backgroundColor: "#B9DDE8", borderColor: "#285E59", borderWidth: 1 }]
+        }
+      });
+    }
+
+    function exportCensusCSV() {
+      const stats = computeLiveStatistics();
+      const rows = [
+        ["Үзүүлэлт", "Утга"],
+        ["Нийт хүн ам", stats.totalCitizens],
+        ["Эрэгтэй", stats.totalMale],
+        ["Эмэгтэй", stats.totalFemale],
+        ["Хүүхэд", stats.totalChildren],
+        ["Бүртгэлтэй овог", stats.totalClans],
+        ["Ажилтай", stats.employedCount],
+        ["Ажилгүй", stats.unemployedCount]
+      ];
+      const csv = rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tianshi_census_report.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 10. RENDERING DIRECTORIES, PROFILES, AGENCIES, EDICTS, BLOG & ARCHIVE
+    // =========================================================================
+    function renderAllViews() {
+      renderClansGrid();
+      renderCitizensDirectory();
+      renderChildrenDirectory();
+      renderAgencies();
+      renderSalaryDatabase();
+      renderEdicts();
+      renderAnnouncements();
+      renderBlogPosts();
+      renderArchive();
+      refreshAllAnalytics();
+      refreshLeaderWorkspace();
+      refreshAdminWorkspace();
+    }
+
+    function renderClansGrid() {
+      const q = (document.getElementById("clanSearchInput")?.value || "").toLowerCase();
+      const prov = document.getElementById("clanFilterProvince")?.value || "";
+      const city = document.getElementById("clanFilterCity")?.value || "";
+      const grid = document.getElementById("clansDirectoryGrid");
+
+      const list = state.clans.filter(c => {
+        const matchQ = !q || (c.name || "").toLowerCase().includes(q) || (c.leader_name || "").toLowerCase().includes(q);
+        const matchP = !prov || c.province === prov;
+        const matchC = !city || c.city === city;
+        return matchQ && matchP && matchC;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="imperial-card"><p>Одоогоор бүртгэгдсэн овог алга байна.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(c => {
+        const mCount = state.citizens.filter(cit => cit.clan_id === c.id).length;
+        const kCount = state.children.filter(ch => ch.clan_id === c.id).length;
+        return `
+          <div class="imperial-card" style="cursor:pointer;" onclick="openClanProfile('${c.id}')">
+            <div style="display:flex; gap:14px; align-items:center;">
+              <img src="${c.logo_url || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=200&q=60'}" alt="${c.name}" class="clan-logo-thumb" />
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <strong style="font-size:17px; color:var(--dark-jade);">${c.name}</strong>
+                  <span class="badge">${c.province} · ${c.city}</span>
+                </div>
+                <div style="font-size:13px; color:var(--ink-muted); margin:4px 0;">Тэргүүн: <strong>${c.leader_name}</strong> · Уриа: <em>“${c.motto}”</em></div>
+                <div style="font-size:12.5px; color:var(--deep-turquoise); font-weight:700;">
+                  Гишүүд: ${mCount} · Хүүхэд: ${kCount} · Бүртгүүлсэн: ${(c.created_at || "").slice(0, 10)}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openClanProfile(clanId) {
+      state.selectedClanId = clanId;
+      navigateTo("clan-profile");
+    }
+
+    function renderClanProfileView() {
+      const clan = state.clans.find(c => c.id === state.selectedClanId) || state.clans[0];
+      const box = document.getElementById("clanProfileContent");
+      if (!clan) {
+        box.innerHTML = "<p>Овгийн мэдээлэл олдсонгүй.</p>";
+        return;
+      }
+      document.getElementById("cpTitle").textContent = `${clan.name} — Овгийн дэлгэрэнгүй профайл`;
+      const members = state.citizens.filter(c => c.clan_id === clan.id);
+      const kids = state.children.filter(ch => ch.clan_id === clan.id);
+
+      box.innerHTML = `
+        <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin-bottom:20px;">
+          <img src="${clan.logo_url || ''}" alt="${clan.name}" style="width:92px; height:92px; border-radius:16px; object-fit:cover; border:2px solid var(--rose-pink);" />
+          <div>
+            <span class="badge badge-jade">${clan.province} · ${clan.city}</span>
+            <h3 style="font-size:24px; color:var(--dark-jade); margin:6px 0;">${clan.name}</h3>
+            <p style="font-style:italic; color:var(--deep-turquoise); font-weight:700;">“${clan.motto}”</p>
+            <p style="font-size:13.5px; margin-top:4px;">Овгийн тэргүүн: <strong>${clan.leader_name}</strong> · Гишүүд: <strong>${members.length}</strong> · Хүүхэд: <strong>${kids.length}</strong></p>
+          </div>
+        </div>
+        <p style="margin-bottom:20px;">${clan.introduction || ""}</p>
+        <h4 style="color:var(--dark-jade); margin-bottom:10px;">Овгийн гишүүд</h4>
+        <div class="table-wrap" style="margin-bottom:18px;">
+          <table>
+            <thead><tr><th>Нэр</th><th>Хүйс</th><th>Нас</th><th>Цол</th><th>Байршил</th><th>Сошиал</th></tr></thead>
+            <tbody>
+              ${members.map(m => `
+                <tr>
+                  <td>${m.full_name}</td>
+                  <td>${m.gender}</td>
+                  <td>${m.age}</td>
+                  <td>${m.clan_rank}</td>
+                  <td>${m.province} / ${m.city}</td>
+                  <td>${m.social_url ? `<a href="${m.social_url}" target="_blank" rel="noopener">Профайл ↗</a>` : "—"}</td>
+                </tr>
+              `).join("") || "<tr><td colspan='6'>Гишүүн бүртгэгдээгүй.</td></tr>"}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderLeaderTables(clanId) {
+      const members = state.citizens.filter(c => c.clan_id === clanId);
+      document.getElementById("ldMembersTbody").innerHTML = members.map(m => {
+        const posText = (m.citizen_positions || []).map(p => p.position_title).join(", ") || m.employment_status;
+        return `
+          <tr>
+            <td><strong>${m.full_name}</strong></td>
+            <td>${m.gender}</td>
+            <td>${m.age}</td>
+            <td>${m.clan_rank}</td>
+            <td>${posText}</td>
+            <td>${Number(m.total_salary || 0).toLocaleString()}</td>
+            <td>${m.province} / ${m.city}</td>
+            <td>${m.social_url ? `<a href="${m.social_url}" target="_blank" rel="noopener">Холбоос ↗</a>` : "—"}</td>
+            <td><button class="btn btn-sm btn-danger" onclick="removeCitizenWithArchive('${m.id}')">Хасах</button></td>
+          </tr>
+        `;
+      }).join("") || "<tr><td colspan='9'>Гишүүн бүртгэгдээгүй байна.</td></tr>";
+
+      const kids = state.children.filter(ch => ch.clan_id === clanId);
+      document.getElementById("ldChildrenTbody").innerHTML = kids.map(ch => `
+        <tr>
+          <td><strong>${ch.full_name}</strong></td>
+          <td>${ch.age}</td>
+          <td>${ch.father_name} / ${ch.mother_name}</td>
+          <td>${ch.clan_rank}</td>
+          <td>${ch.education}</td>
+          <td>5,000 (Улирал)</td>
+          <td>${ch.province} / ${ch.city}</td>
+          <td><button class="btn btn-sm btn-danger" onclick="removeChildWithArchive('${ch.id}')">Хасах</button></td>
+        </tr>
+      `).join("") || "<tr><td colspan='8'>Хүүхэд бүртгэгдээгүй байна.</td></tr>";
+    }
+
+    function renderCitizensDirectory() {
+      const clanSelect = document.getElementById("citFilterClan");
+      if (clanSelect) {
+        const cur = clanSelect.value;
+        clanSelect.innerHTML = `<option value="">Бүх овог</option>` + state.clans.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+        clanSelect.value = cur;
+      }
+
+      const q = (document.getElementById("citSearchText")?.value || "").toLowerCase();
+      const g = document.getElementById("citFilterGender")?.value || "";
+      const emp = document.getElementById("citFilterEmp")?.value || "";
+      const prov = document.getElementById("citFilterProvince")?.value || "";
+      const city = document.getElementById("citFilterCity")?.value || "";
+      const clanId = document.getElementById("citFilterClan")?.value || "";
+
+      const filtered = state.citizens.filter(c => {
+        const clan = state.clans.find(cl => cl.id === c.clan_id);
+        const clanName = clan ? clan.name : "";
+        const posList = (c.citizen_positions || []).map(p => p.position_title).join(" ");
+        const matchQ = !q || c.full_name.toLowerCase().includes(q) || clanName.toLowerCase().includes(q) || posList.toLowerCase().includes(q);
+        return matchQ && (!g || c.gender === g) && (!emp || c.employment_status === emp) &&
+               (!prov || c.province === prov) && (!city || c.city === city) && (!clanId || c.clan_id === clanId);
+      });
+
+      document.getElementById("publicCitizensTbody").innerHTML = filtered.map(c => {
+        const clan = state.clans.find(cl => cl.id === c.clan_id);
+        const posNames = (c.citizen_positions || []).map(p => p.position_title).join(", ") || c.employment_status;
+        return `
+          <tr>
+            <td><strong>${c.full_name}</strong></td>
+            <td>${clan ? `${clan.name} (${clan.leader_name})` : "—"}</td>
+            <td>${c.gender}</td>
+            <td>${c.age}</td>
+            <td>${c.clan_rank}</td>
+            <td>${posNames}</td>
+            <td>${Number(c.total_salary || 0).toLocaleString()}</td>
+            <td>${c.province} / ${c.city}</td>
+            <td>${c.social_url ? `<a href="${c.social_url}" target="_blank" rel="noopener">Профайл ↗</a>` : "—"}</td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="9" style="text-align:center;">Бүртгэлтэй иргэн олдсонгүй.</td></tr>`;
+    }
+
+    function renderChildrenDirectory() {
+      document.getElementById("publicChildrenTbody").innerHTML = state.children.map(ch => {
+        const clan = state.clans.find(cl => cl.id === ch.clan_id);
+        return `
+          <tr>
+            <td><strong>${ch.full_name}</strong></td>
+            <td>${clan ? clan.name : "—"}</td>
+            <td>${ch.age}</td>
+            <td>${ch.father_name} / ${ch.mother_name}</td>
+            <td>${ch.clan_rank}</td>
+            <td>${ch.education}</td>
+            <td>${ch.gender}</td>
+            <td><span class="badge badge-jade">5,000 / улирал</span></td>
+            <td>${ch.province} / ${ch.city}</td>
+            <td>${ch.address ? (ch.address.startsWith("http") ? `<a href="${ch.address}" target="_blank" rel="noopener">Холбоос ↗</a>` : ch.address) : "—"}</td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="10" style="text-align:center;">Бүртгэлтэй хүүхэд олдсонгүй.</td></tr>`;
+    }
+
+    function renderAgencies() {
+      const q = (document.getElementById("agencySearchInput")?.value || "").toLowerCase();
+      const cats = Object.keys(POSITIONS_CATALOG).filter(k => k.includes("IV АНГИЛАЛ") || k.includes("III АНГИЛАЛ"));
+      const grid = document.getElementById("agenciesListGrid");
+      grid.innerHTML = cats.filter(c => !q || c.toLowerCase().includes(q)).map(cat => {
+        const roles = POSITIONS_CATALOG[cat].map(([t]) => t);
+        const count = state.citizens.filter(cit =>
+          (cit.citizen_positions || []).some(p => roles.includes(p.position_title))
+        ).length;
+        return `
+          <div class="imperial-card">
+            <span class="badge badge-jade">ТӨРИЙН БАЙГУУЛЛАГА</span>
+            <h3 style="margin:8px 0; color:var(--dark-jade);">${cat}</h3>
+            <p style="font-size:13px; color:var(--ink-muted); margin-bottom:10px;">Албан тушаалууд: ${roles.join(", ")}</p>
+            <div style="font-weight:700; color:var(--deep-turquoise);">Харьяалагддаг бүртгэлтэй албан хаагчид: ${count}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderEdicts() {
+      const q = (document.getElementById("edictSearchInput")?.value || "").toLowerCase();
+      const list = state.edicts.filter(e =>
+        !q || (e.title || "").toLowerCase().includes(q) || (e.content || "").toLowerCase().includes(q)
+      );
+      document.getElementById("edictsContainer").innerHTML = list.length ? list.map(e => `
+        <div class="edict-scroll">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <span class="badge">${e.category || "Эзэн хааны зарлиг"}</span>
+            <span style="font-size:12.5px; color:var(--ink-muted);">Зохиогч: ${e.author || "Бүртгэлийн яам"} · ${(e.created_at || "").slice(0, 10)}</span>
+          </div>
+          <h3 style="font-size:20px; color:var(--dark-jade); margin-bottom:10px;">${e.title}</h3>
+          <p style="white-space:pre-line;">${e.content}</p>
+          ${e.image_url ? `<img src="${e.image_url}" alt="${e.title}" style="margin-top:14px; max-width:360px; border-radius:12px;" />` : ""}
+        </div>
+      `).join("") : `<div class="imperial-card"><p>Нийтлэгдсэн зарлиг ба баримт бичиг одоогоор алга байна.</p></div>`;
+    }
+
+    function renderAnnouncements() {
+      document.getElementById("homeAnnouncementsList").innerHTML = state.announcements.slice(0, 3).map(a => `
+        <div style="padding:10px 12px; border-radius:10px; background:rgba(169,226,220,0.2); border-left:3px solid var(--deep-turquoise);">
+          <strong>${a.title}</strong>
+          <div style="font-size:12.5px; color:var(--ink-muted);">${a.content}</div>
+        </div>
+      `).join("") || "<p style='font-size:13.5px; color:var(--ink-muted);'>Мэдэгдэл одоогоор байхгүй.</p>";
+
+      document.getElementById("announcementsContainer").innerHTML = state.announcements.length ? state.announcements.map(a => `
+        <div class="imperial-card">
+          <span class="badge badge-jade">${a.category || "Төрийн мэдэгдэл"}</span>
+          <h3 style="margin:8px 0; color:var(--dark-jade);">${a.title}</h3>
+          <p style="font-size:14px;">${a.content}</p>
+          <div style="font-size:12px; color:var(--ink-muted); margin-top:10px;">Зохиогч: ${a.author || "Бүртгэлийн яам"} · ${(a.created_at || "").slice(0, 10)}</div>
+        </div>
+      `).join("") : `<div class="imperial-card"><p>Төрийн мэдэгдэл одоогоор байхгүй байна.</p></div>`;
+    }
+
+    function renderBlogPosts() {
+      const cat = document.getElementById("blogCategoryFilter")?.value || "";
+      const list = state.blogPosts.filter(p => !cat || p.category === cat);
+      document.getElementById("blogPostsGrid").innerHTML = list.length ? list.map(p => `
+        <div class="imperial-card">
+          ${p.cover_image_url ? `<img src="${p.cover_image_url}" alt="${p.title}" style="width:100%; height:160px; object-fit:cover; border-radius:12px; margin-bottom:12px;" />` : ""}
+          <span class="badge">${p.category || "Эзэнт гүрний түүх"}</span>
+          <h3 style="margin:8px 0; color:var(--dark-jade);">${p.title}</h3>
+          <p style="font-size:13.5px; margin-bottom:10px;">${p.content}</p>
+          <div style="font-size:12px; color:var(--ink-muted);">Зохиогч: ${p.author || "Бүртгэлийн яам"} · ${(p.created_at || "").slice(0, 10)}</div>
+        </div>
+      `).join("") : `<div class="imperial-card"><p>Блог нийтлэл одоогоор байхгүй байна.</p></div>`;
+    }
+
+    function renderArchive() {
+      document.getElementById("historicalArchiveTbody").innerHTML = state.archiveRecords.length ? state.archiveRecords.map(r => `
+        <tr>
+          <td><strong>${r.person_name}</strong></td>
+          <td>${r.clan_name}</td>
+          <td>${r.gender || "—"}</td>
+          <td>${r.reason}</td>
+          <td>${r.details || "—"}</td>
+          <td>${(r.archived_at || "").slice(0, 10)}</td>
+        </tr>
+      `).join("") : `<tr><td colspan="6" style="text-align:center;">Архивлагдсан бүртгэл одоогоор байхгүй.</td></tr>`;
+    }
+
+    // =========================================================================
+    // 11. ADMINISTRATOR AUTHENTICATION & FULL ADMIN WORKSPACE
+    // =========================================================================
+    async function handleAdminLogin(event) {
+      event.preventDefault();
+      if (!isSupabaseConfigured || !sbClient) {
+        showToast("Supabase тохиргоо хийгдээгүй байна.", "error");
+        return;
+      }
+      const email = document.getElementById("adminEmailInput").value.trim();
+      const password = document.getElementById("adminPasswordInput").value;
+      const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+      if (error) return showToast("Администраторын нэвтрэх мэдээлэл буруу байна.", "error");
+
+      await syncAuthSession();
+      if (state.role !== "admin") {
+        await sbClient.auth.signOut();
+        return showToast("Энэ хэрэглэгч Администратор эрхгүй байна.", "error");
+      }
+      await writeAuditLog("ADMIN_LOGIN", "auth", email);
+      showToast("Администратороор нэвтэрлээ.", "success");
+      navigateTo("admin-dashboard");
+    }
+
+    async function handleAdminPasswordChange(event) {
+      event.preventDefault();
+      if (!sbClient || !state.user) return;
+      const newPass = document.getElementById("newAdminPasswordInput").value;
+      const { error: uErr } = await sbClient.auth.updateUser({ password: newPass });
+      if (uErr) return showToast(uErr.message, "error");
+      await sbClient.from("user_roles").update({ must_change_password: false }).eq("user_id", state.user.id);
+      document.getElementById("forcePasswordChangeBox").style.display = "none";
+      showToast("Нууц үг амжилттай шинэчлэгдлээ.", "success");
+    }
+
+    function refreshAdminWorkspace() {
+      const locked = document.getElementById("adminLockedNotice");
+      const work = document.getElementById("adminWorkspace");
+      if (state.role !== "admin") {
+        locked.style.display = "block";
+        work.style.display = "none";
+        return;
+      }
+      locked.style.display = "none";
+      work.style.display = "block";
+
+      document.getElementById("admCitizensTbody").innerHTML = state.citizens.map(c => {
+        const clan = state.clans.find(cl => cl.id === c.clan_id);
+        const pos = (c.citizen_positions || []).map(p => p.position_title).join(", ") || c.employment_status;
+        return `
+          <tr>
+            <td>${c.full_name}</td>
+            <td>${clan ? clan.name : "—"}</td>
+            <td>${c.gender}</td>
+            <td>${pos}</td>
+            <td>${Number(c.total_salary || 0).toLocaleString()}</td>
+            <td>${c.province} / ${c.city}</td>
+            <td><button class="btn btn-sm btn-danger" onclick="removeCitizenWithArchive('${c.id}')">Хасах</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("admClansTbody").innerHTML = state.clans.map(cl => `
+        <tr>
+          <td><strong>${cl.name}</strong></td>
+          <td>${cl.leader_name}</td>
+          <td>${cl.leader_email}</td>
+          <td>${cl.province} / ${cl.city}</td>
+          <td>${cl.motto}</td>
+          <td><button class="btn btn-sm btn-danger" onclick="adminDeleteClan('${cl.id}', '${cl.name}')">Устгах</button></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("admChildrenTbody").innerHTML = state.children.map(ch => {
+        const clan = state.clans.find(cl => cl.id === ch.clan_id);
+        return `
+          <tr>
+            <td>${ch.full_name}</td>
+            <td>${clan ? clan.name : "—"}</td>
+            <td>${ch.age}</td>
+            <td>${ch.clan_rank}</td>
+            <td>${ch.education}</td>
+            <td>${ch.province} / ${ch.city}</td>
+            <td><button class="btn btn-sm btn-danger" onclick="removeChildWithArchive('${ch.id}')">Хасах</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("auditLogTbody").innerHTML = state.auditLogs.map(a => `
+        <tr>
+          <td>${(a.created_at || "").replace("T", " ").slice(0, 19)}</td>
+          <td>${a.actor_email || state.role}</td>
+          <td><span class="badge badge-jade">${a.action}</span></td>
+          <td>${a.target_table || ""}</td>
+          <td>${a.details || ""}</td>
+        </tr>
+      `).join("");
+    }
+
+    function switchAdminTab(tabId, btn) {
+      document.querySelectorAll("#adminWorkspace .sub-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    async function adminDeleteClan(clanId, clanName) {
+      const ok = await openConfirmModal(`“${clanName}” овгийг бүрмөсөн устгах уу? Энэ үйлдлийг буцаах боломжгүй.`);
+      if (!ok || !sbClient) return;
+      const { error } = await sbClient.from("clans").delete().eq("id", clanId);
+      if (error) return showToast(error.message, "error");
+      await writeAuditLog("DELETE_CLAN", "clans", clanName);
+      await loadAllDatabaseData();
+      showToast("Овог устгагдлаа.", "success");
+    }
+
+    async function handleAdminUpdateSalary(event) {
+      event.preventDefault();
+      if (state.role !== "admin" || !sbClient) return;
+      const title = document.getElementById("admSalaryPositionSelect").value;
+      const newSal = parseInt(document.getElementById("admNewSalaryInput").value, 10);
+
+      const { error } = await sbClient.from("positions_catalog").update({ salary: newSal }).eq("title", title);
+      if (error) return showToast(error.message, "error");
+      await writeAuditLog("UPDATE_SALARY", "positions_catalog", `${title} -> ${newSal}`);
+      await loadAllDatabaseData();
+      showToast(`${title} албан тушаалын цалин ${newSal.toLocaleString()} болж шинэчлэгдлээ.`, "success");
+    }
+
+    async function handleAdminPublishContent(event) {
+      event.preventDefault();
+      if (state.role !== "admin" || !sbClient) return;
+      const type = document.getElementById("admContentType").value;
+      const category = document.getElementById("admContentCategory").value.trim();
+      const title = document.getElementById("admContentTitle").value.trim();
+      const author = document.getElementById("admContentAuthor").value.trim();
+      const body = document.getElementById("admContentBody").value.trim();
+      const keywords = document.getElementById("admContentKeywords").value.trim();
+      const file = document.getElementById("admContentImage").files[0];
+
+      let imageUrl = null;
+      if (file) {
+        const ext = file.name.split(".").pop() || "jpg";
+        const path = `${type}_${Date.now()}.${ext}`;
+        const { error: upErr } = await sbClient.storage.from("imperial-media").upload(path, file);
+        if (upErr) return showToast(upErr.message, "error");
+        imageUrl = sbClient.storage.from("imperial-media").getPublicUrl(path).data.publicUrl;
+      }
+
+      let err = null;
+      if (type === "edict") {
+        ({ error: err } = await sbClient.from("imperial_edicts").insert({ title, category, author, content: body, image_url: imageUrl, status: "published" }));
+      } else if (type === "announcement") {
+        ({ error: err } = await sbClient.from("announcements").insert({ title, category, author, content: body }));
+      } else {
+        ({ error: err } = await sbClient.from("blog_posts").insert({ title, category, author, content: body, keywords, cover_image_url: imageUrl }));
+      }
+
+      if (err) return showToast(err.message, "error");
+      await writeAuditLog("PUBLISH_CONTENT", type, title);
+      event.target.reset();
+      await loadAllDatabaseData();
+      showToast("Агуулга амжилттай нийтлэгдлээ.", "success");
+    }
+
+    async function handlePublishMonthlyCensus(event) {
+      event.preventDefault();
+      if (state.role !== "admin" || !sbClient) return;
+      const year = parseInt(document.getElementById("pubCensusYear").value, 10);
+      const month = parseInt(document.getElementById("pubCensusMonth").value, 10);
+      const notes = document.getElementById("pubCensusNote").value.trim();
+      const stats = computeLiveStatistics();
+
+      const newRegs = state.citizens.filter(c => {
+        const d = new Date(c.created_at);
+        return d.getFullYear() === year && (d.getMonth() + 1) === month;
+      }).length;
+
+      const removedRegs = state.archiveRecords.filter(r => {
+        const d = new Date(r.archived_at);
+        return d.getFullYear() === year && (d.getMonth() + 1) === month;
+      }).length;
+
+      const payload = {
+        report_year: year,
+        report_month: month,
+        total_population: stats.totalCitizens,
+        male_count: stats.totalMale,
+        female_count: stats.totalFemale,
+        children_count: stats.totalChildren,
+        employed_count: stats.employedCount,
+        unemployed_count: stats.unemployedCount,
+        new_registrations: newRegs,
+        removed_citizens: removedRegs,
+        notes
+      };
+
+      const { error } = await sbClient.from("monthly_census_reports").upsert(payload, { onConflict: "report_year,report_month" });
+      if (error) return showToast(error.message, "error");
+      await writeAuditLog("PUBLISH_MONTHLY_CENSUS", "monthly_census_reports", `${year}-${month}`);
+      await loadAllDatabaseData();
+      showToast(`${year} оны ${month}-р сарын тооллогын тайлан нийтлэгдэж, архивлагдлаа.`, "success");
+    }
+
+    async function writeAuditLog(action, targetTable, details) {
+      if (!sbClient) return;
+      await sbClient.from("audit_logs").insert({
+        actor_email: state.user ? state.user.email : "system",
+        action,
+        target_table: targetTable,
+        details
+      });
+    }
+
+    // =========================================================================
+    // 12. INITIALIZATION
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", async () => {
+      spawnPetals();
+      populatePositionSelects();
+      updateCalculatedSalaryPreview();
+      renderSeasonalPanels();
+      await loadAllDatabaseData();
+      setupRealtimeChannel();
+    });
+  </script>
+</body>
+</html>
